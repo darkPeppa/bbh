@@ -1,0 +1,226 @@
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Космологическая лаборатория</a>
+    <div class="ctl-group">
+      <label class="ctl" for="cH"><span class="ctl-k">H₀, км/с/Мпк <span class="ctl-v" id="cHv"></span></span><input id="cH" type="range" min="55" max="80" step="0.01" value="67.36"></label>
+      <label class="ctl ctl-s" for="cOm"><span class="ctl-k">Ω вещества <span class="ctl-v" id="cOmv"></span></span><input id="cOm" type="range" min="0.02" max="2" step="0.001" value="0.3152"></label>
+      <label class="ctl ctl-s" for="cOL"><span class="ctl-k">Ω тёмной энергии <span class="ctl-v" id="cOLv"></span></span><input id="cOL" type="range" min="-0.5" max="2.5" step="0.001" value="0.6847"></label>
+      <label class="ctl ctl-p" for="cW"><span class="ctl-k">w тёмной энергии <span class="ctl-v" id="cWv"></span></span><input id="cW" type="range" min="-1.6" max="-0.4" step="0.01" value="-1"></label>
+    </div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#sostav">Состав</a><a href="#chisla">Числа</a><a href="#teoriya">Теория</a><a href="#eksperiment">Эксперимент</a><a href="#za-gorizontom">За горизонтом</a><a href="#vyvody">Решения</a><a href="#proverki">Проверки</a>
+      <span class="nav-sp"></span><span class="pill small" id="cOk"></span><button id="cReset" class="btn small">Planck 2018</button><a id="toBH" class="nav-out" href="index.html">Чёрные дыры →</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top" class="page">
+
+<header class="hero" id="sostav">
+  <div class="hero-text">
+    <p class="eyebrow">ΛCDM · метрика Фридмана–Леметра–Робертсона–Уокера</p>
+    <h1>Из чего сделана Вселенная</h1>
+    <p class="lead">Площадь каждого прямоугольника равна доле плотности энергии. Двигайте эпоху: доли пересчитываются из уравнения Фридмана, и видно, как Вселенная из мира излучения стала миром вещества, а затем тёмной энергии. Параметры модели задаются на пульте вверху, по умолчанию стоят Planck 2018.</p>
+    <label class="ctl" for="cEpoch" style="margin-top:18px"><span class="ctl-k">Эпоха <span class="ctl-v" id="cEpochv"></span></span><input id="cEpoch" type="range" min="-7" max="1.2" step="0.01" value="0"></label>
+    <dl class="tiles" id="heroT"></dl>
+    <p class="status-line" id="heroCheck">Проверки считаются…</p>
+  </div>
+  <figure class="plate hero-plate">
+    <div class="canvas-box" id="cComp" style="aspect-ratio:16/11"></div>
+    <figcaption id="compCap">Доли плотности энергии. Барионы раскрыты по тому, где они находятся сегодня.</figcaption>
+  </figure>
+</header>
+<div class="ledger" id="ledger"></div>
+<p class="note">Шкала полосок логарифмическая: иначе фотоны и нейтрино не видны. Разбивка барионов по местам по переписи Шалла, Смита и Данфорта (2012). Недостающие барионы в 2020 году нашлись по дисперсии быстрых радиовсплесков (Маккуарт и др.). Масса нейтрино взята минимальной, 0.06 эВ.</p>
+
+<section id="chisla" class="sec">
+  <div class="sec-head"><p class="eyebrow">Числа</p><h2>Характерные масштабы при текущих параметрах</h2>
+  <p class="sec-lead">Таблица пересчитывается с пульта. Где у Planck 2018 есть своё значение, оно стоит рядом. Формулы выведены в разделе «Решения».</p></div>
+  <div class="table-wrap"><table class="est" id="numTable"><thead><tr><th>Величина</th><th>Формула</th><th class="num">Значение</th><th>Для сравнения</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="teoriya" class="sec">
+  <div class="sec-head"><p class="eyebrow">Теория</p><h2>Что предсказывает общая теория относительности</h2>
+  <p class="sec-lead">Однородная изотропная Вселенная описывается одним масштабным фактором \(a(t)\) и знаком кривизны. Уравнение Эйнштейна сводится к двум уравнениям Фридмана, остальное — их следствия.</p></div>
+
+  <h3>Эпохи и судьба</h3>
+  <div class="two">
+    <div><p class="note">Доли \(\Omega_i(a)\): излучение падает как \(a^{-4}\), вещество как \(a^{-3}\), тёмная энергия с \(w=-1\) не разбавляется.</p><div class="plot" id="pFrac"></div></div>
+    <div><p class="note">Масштабный фактор от времени, решение \(\ddot a/a=-\tfrac{4\pi G}{3}(\rho+3p)\) назад и вперёд от сегодня. Серым — Planck 2018 для сравнения.</p><div class="plot" id="pAt"></div><dl class="tiles wide" id="fateT"></dl></div>
+  </div>
+
+  <h3>Горизонты: что мы видим и до чего дотянемся</h3>
+  <p class="note">Три изображения одной Вселенной в духе Дэвис и Лайнвивера (2004). На собственных расстояниях прошлый световой конус похож на каплю. На сопутствующих галактики стоят на месте. В конформном времени свет идёт под 45°. Галактику можно выбрать ползунком.</p>
+  <div class="seg" id="coneMode" role="group" aria-label="Координаты"><button data-k="proper" class="on">Собственное расстояние</button><button data-k="comoving">Сопутствующее</button><button data-k="conformal">Конформное время</button></div>
+  <figure class="plate" style="margin-top:10px"><div class="canvas-box" id="cCone" style="aspect-ratio:16/9"></div></figure>
+  <label class="ctl" for="cGal" style="margin-top:10px"><span class="ctl-k">Галактика с красным смещением <span class="ctl-v" id="cGalv"></span></span><input id="cGal" type="range" min="-1" max="3.04" step="0.01" value="0.3"></label>
+  <dl class="tiles wide" id="coneT"></dl>
+
+  <h3>Кривизна и геометрия</h3>
+  <p class="note">Знак \(\Omega_k=1-\Omega_m-\Omega_\Lambda-\Omega_r\) задаёт геометрию пространства в целом. Сумма углов треугольника больше 180° на сфере и меньше на гиперболоиде. Отклонение равно площади, делённой на квадрат радиуса кривизны.</p>
+  <div class="two">
+    <div><figure class="plate"><div class="canvas-box" id="cGeom" style="aspect-ratio:16/10"></div></figure>
+      <label class="ctl" for="cTri" style="margin-top:10px"><span class="ctl-k">Размер треугольника, доля радиуса кривизны <span class="ctl-v" id="cTriv"></span></span><input id="cTri" type="range" min="0.05" max="1.4" step="0.01" value="0.8"></label></div>
+    <div><p class="note">Плоскость \((\Omega_m,\Omega_\Lambda)\). Линии — точные границы: плоская Вселенная, ускорение сегодня, вечное расширение, отсутствие Большого взрыва. Клик ставит модель на пульт.</p><div class="plot" id="pPlane"></div></div>
+  </div>
+  <h3>Как кривизна видна на реликтовом небе</h3>
+  <p class="note">Звуковой горизонт на рекомбинации — линейка известной длины, около 144 Мпк. В закрытой Вселенной она видна под большим углом, в открытой под меньшим. Пятна ниже — игрушечное гауссово поле, но их характерный размер посчитан из \(r_*/D_M(z_*)\) для каждой геометрии.</p>
+  <figure class="plate"><div class="canvas-box" id="cCmb" style="aspect-ratio:3/1.15"></div></figure>
+
+  <h3>Рост структуры</h3>
+  <div class="two">
+    <div><p class="note">Линейный фактор роста \(D(a)\) и скорость роста \(f=d\ln D/d\ln a\). Тёмная энергия тормозит рост: сегодня \(D\) примерно на 20 % меньше, чем было бы без неё.</p><div class="plot" id="pGrowth"></div></div>
+    <div><figure class="plate"><div class="canvas-box sq" id="cWeb"></div></figure>
+      <label class="ctl" for="cZw" style="margin-top:10px"><span class="ctl-k">Красное смещение <span class="ctl-v" id="cZwv"></span></span><input id="cZw" type="range" min="0" max="1" step="0.001" value="0.15"></label>
+      <p class="note">Приближение Зельдовича: частицы смещаются на \(D(a)\,\mathbf s(\mathbf q)\). Так появляются блины, нити и пустоты. Это двумерная игрушка: спектр BBKS, амплитуда условная, но рост во времени — настоящий \(D(z)\) текущей модели.</p></div>
+  </div>
+</section>
+
+<section id="eksperiment" class="sec">
+  <div class="sec-head"><p class="eyebrow">Эксперимент</p><h2>Как это измерили</h2>
+  <p class="sec-lead">Здесь данные, а не модель. Значения выписаны из опубликованных работ; в разделе «Проверки» видно, что расчёт этой страницы их воспроизводит.</p></div>
+
+  <h3>Измеренные параметры</h3>
+  <div class="table-wrap"><table class="est small" id="measTable"><thead><tr><th>Параметр</th><th class="num">Значение</th><th>Чем измерено</th><th>Работа</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Барионные акустические осцилляции DESI</h3>
+  <p class="note">Звуковая волна в ранней плазме оставила в распределении галактик выделенное расстояние \(r_d\approx147\) Мпк. DESI измерил, под каким углом и в каком интервале красного смещения оно видно на разных \(z\). Точки — данные DR1 (2024), линии — текущая модель с подогнанным \(H_0r_d\). Корреляции между \(D_M\) и \(D_H\) не учтены.</p>
+  <div class="plot" id="pBao"></div>
+  <dl class="tiles wide" id="baoT"></dl>
+
+  <h3>Ограничения на кривизну и тёмную энергию</h3>
+  <p class="note">\(\chi^2\) по сетке \((\Omega_m,\Omega_\Lambda)\): BAO DESI и параметр сдвига реликтового излучения \(R=\sqrt{\Omega_m}H_0D_M(z_*)/c\). По отдельности каждое измерение оставляет вытянутую полосу. Пересечение указывает на плоскую Вселенную с тёмной энергией. Контуры: 68 % и 95 %.</p>
+  <div class="two">
+    <div><div class="plot" id="pConstr"></div></div>
+    <div><dl class="tiles" id="constrT"></dl></div>
+  </div>
+
+  <h3>Напряжение Хаббла</h3>
+  <p class="note">Ранняя Вселенная (реликт плюс модель) и поздняя (лестница расстояний) дают разные \(H_0\). Расхождение больше 5σ остаётся одной из главных загадок.</p>
+  <div class="plot" id="pH0"></div>
+
+  <h3>Тёмная материя в кривой вращения Галактики</h3>
+  <p class="note">Видимого вещества не хватает, чтобы удержать звёзды на больших радиусах. Полоса — измерения Gaia (Эйлерс и др., 2019). Попробуйте убрать гало и подобрать диск.</p>
+  <div class="sim">
+    <div class="sim-main"><div class="plot" id="pRot"></div></div>
+    <div class="side">
+      <label class="ctl" for="rMd"><span class="ctl-k">Масса диска <span class="ctl-v" id="rMdv"></span></span><input id="rMd" type="range" min="9.5" max="11.5" step="0.01" value="10.7"></label>
+      <label class="ctl" for="rRd"><span class="ctl-k">Масштаб диска <span class="ctl-v" id="rRdv"></span></span><input id="rRd" type="range" min="1.5" max="5" step="0.05" value="2.6"></label>
+      <label class="ctl" for="rMb"><span class="ctl-k">Масса балджа <span class="ctl-v" id="rMbv"></span></span><input id="rMb" type="range" min="9" max="10.7" step="0.01" value="10"></label>
+      <label class="ctl" for="rMh"><span class="ctl-k">Масса гало M₂₀₀ <span class="ctl-v" id="rMhv"></span></span><input id="rMh" type="range" min="11" max="13" step="0.01" value="12"></label>
+      <label class="ctl" for="rC"><span class="ctl-k">Концентрация гало <span class="ctl-v" id="rCv"></span></span><input id="rC" type="range" min="4" max="25" step="0.5" value="12"></label>
+      <div class="checks"><label for="rHalo"><input id="rHalo" type="checkbox" checked> Гало тёмной материи</label></div>
+      <dl class="tiles" id="rotT"></dl>
+    </div>
+  </div>
+
+  <h3>Сверхновые и ускорение</h3>
+  <p class="note">Разность видимых звёздных величин относительно пустой Вселенной. В 1998 году далёкие сверхновые оказались тусклее, чем позволяет замедляющееся расширение: примерно на 0.2–0.25 зв. величины при \(z\approx0.5\). Линии — модели; реальные точки (Pantheon+, 1701 сверхновая) сюда не встроены.</p>
+  <div class="plot" id="pSN"></div>
+</section>
+
+<section id="za-gorizontom" class="sec">
+  <div class="sec-head"><p class="eyebrow">За горизонтом</p><h2>Что предсказывается за пределами видимого</h2>
+  <p class="sec-lead">Наблюдать за горизонтом частиц нельзя в принципе. Всё ниже — экстраполяция, и у неё разная надёжность. Карточки разложены именно по ней.</p></div>
+  <div class="tiers" id="tiers"></div>
+
+  <h3>Насколько велика Вселенная, если она замкнута</h3>
+  <p class="note">Измерения дают \(|\Omega_k|\lesssim0.002\). Если Вселенная — трёхмерная сфера, её радиус кривизны не меньше \(c/(H_0\sqrt{|\Omega_k|})\), а объём \(2\pi^2R^3\) не меньше определённого числа наблюдаемых Вселенных.</p>
+  <div class="two">
+    <div><div class="plot" id="pSize"></div></div>
+    <div><label class="ctl" for="cKb"><span class="ctl-k">Верхняя граница |Ω_k| <span class="ctl-v" id="cKbv"></span></span><input id="cKb" type="range" min="-5" max="-0.5" step="0.01" value="-2.7"></label><dl class="tiles" id="sizeT"></dl></div>
+  </div>
+
+  <h3>Будущее: заморозка, разрыв или сжатие</h3>
+  <p class="note">Судьба зависит от уравнения состояния тёмной энергии. При \(w=-1\) расширение ускоряется вечно. При \(w\lt-1\) за конечное время наступает Большой разрыв. При отрицательной \(\Omega_\Lambda\) Вселенная сожмётся.</p>
+  <div class="plot" id="pFuture"></div>
+  <div class="table-wrap"><table class="est small" id="futTable"><thead><tr><th>Сценарий</th><th class="num">Возраст сейчас</th><th>Финал</th><th class="num">Через</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="vyvody" class="sec derive">
+  <div class="sec-head"><p class="eyebrow">Решения</p><h2>Вывод формул</h2>
+  <p class="sec-lead">Сигнатура \((-,+,+,+)\), точка — производная по космическому времени \(t\). Где удобно, \(c=1\).</p></div>
+
+  <article class="box"><h3><span class="boxn">Блок 1</span> Метрика FLRW</h3>
+  <p>Однородность и изотропность оставляют одну функцию времени и одну константу кривизны \(k\in\{+1,0,-1\}\):</p>
+  \[ ds^2=-c^2dt^2+a^2(t)\Big[\frac{dr^2}{1-kr^2/R_0^2}+r^2d\Omega^2\Big]=-c^2dt^2+a^2(t)\big[d\chi^2+S_k^2(\chi)d\Omega^2\big], \]
+  <p>где \(S_k=R_0\sin(\chi/R_0),\ \chi,\ R_0\sinh(\chi/R_0)\). Галактики сидят при постоянных \(\chi\), собственное расстояние до них \(a(t)\chi\). Отсюда закон Хаббла: \(\dot d=\dot a\chi=Hd\), \(H=\dot a/a\).</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 2</span> Уравнения Фридмана</h3>
+  <p>Для идеальной жидкости \(T^{\mu\nu}=(\rho+p/c^2)u^\mu u^\nu+pg^{\mu\nu}\) ненулевые символы Кристоффеля: \(\Gamma^0_{ij}=a\dot a\,\gamma_{ij}/c\), \(\Gamma^i_{0j}=\delta^i_j\dot a/(ca)\) плюс пространственные. Тогда</p>
+  \[ R_{00}=-\frac{3\ddot a}{c^2a},\qquad R_{ij}=\frac{1}{c^2}\big(a\ddot a+2\dot a^2+2kc^2/R_0^2\big)\gamma_{ij}. \]
+  <p>Компоненты \(00\) и \(ii\) уравнения Эйнштейна дают</p>
+  \[ H^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2R_0^2},\qquad \frac{\ddot a}{a}=-\frac{4\pi G}{3}\Big(\rho+\frac{3p}{c^2}\Big). \]
+  <p>Сохранение энергии \(\dot\rho+3H(\rho+p/c^2)=0\) при \(p=w\rho c^2\) даёт \(\rho\propto a^{-3(1+w)}\): излучение \(w=\tfrac13\), пыль \(w=0\), вакуум \(w=-1\). Обозначив \(\Omega_i=\rho_i/\rho_c\), \(\rho_c=3H_0^2/8\pi G\):</p>
+  \[ \frac{H^2}{H_0^2}=E^2(a)=\Omega_ra^{-4}+\Omega_ma^{-3}+\Omega_ka^{-2}+\Omega_{\rm de}a^{-3(1+w)},\qquad \Omega_k=1-\sum\Omega_i. \]
+  <p class="chk">Проверка: \(\rho_c=1.878\cdot10^{-26}h^2\) кг/м³, при \(h=0.674\) это около 5 протонов на кубометр.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 3</span> Содержимое: фотоны, нейтрино, барионы</h3>
+  <p>Чернотельный фон: \(\rho_\gamma c^2=\tfrac{4\sigma}{c}T^4\), \(n_\gamma=\tfrac{2\zeta(3)}{\pi^2}\big(\tfrac{kT}{\hbar c}\big)^3=410.7\) см⁻³. Нейтрино отделились до аннигиляции \(e^\pm\), поэтому холоднее: \(T_\nu=(4/11)^{1/3}T\). На один вид</p>
+  \[ \frac{\rho_\nu}{\rho_\gamma}=\frac78\Big(\frac4{11}\Big)^{4/3}=0.2271,\qquad \Omega_r=\Omega_\gamma\big(1+0.2271\,N_{\rm eff}\big). \]
+  <p>Массивное нейтрино: \(\rho\propto\int q^2\sqrt{q^2+y^2}/(e^q+1)\,dq\), \(y=ma/kT_\nu\). Код считает интеграл численно; сегодня это \(\Omega_\nu h^2=\sum m_\nu/93.14\) эВ.</p>
+  <p>Отношение барионов к фотонам: \(\eta=n_b/n_\gamma=273.9\cdot10^{-10}\,\Omega_bh^2\approx6.1\cdot10^{-10}\). От него зависят выходы первичного нуклеосинтеза, и \(\Omega_bh^2\) из дейтерия совпадает с реликтовым.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 4</span> Время, расстояния, горизонты</h3>
+  \[ t(a)=\int_0^a\frac{da'}{a'H},\qquad \chi(z)=c\int_0^z\frac{dz'}{H(z')}, \]
+  \[ D_M=S_k(\chi),\quad D_A=\frac{D_M}{1+z},\quad D_L=(1+z)D_M,\quad D_H=\frac{c}{H(z)},\quad D_V=\big(zD_M^2D_H\big)^{1/3}. \]
+  <p>Горизонт частиц — сопутствующее расстояние, которое свет прошёл с \(a=0\): \(\chi_p=c\int_0^1da/(a^2H)\). Горизонт событий — сколько он пройдёт за всё будущее: \(\chi_e=c\int_1^\infty da/(a^2H)\). Он конечен, если ускорение вечно. Хаббловская сфера \(c/H\) — это не горизонт: мы видим галактики, которые удаляются быстрее света.</p>
+  <p class="chk">Проверка: \(\chi_p\approx46\) млрд св. лет, \(\chi_e\approx16.7\) млрд св. лет. Значит, долетим лишь до \((\chi_e/\chi_p)^3\approx5\,\%\) видимых сегодня галактик.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 5</span> Звуковой горизонт и угол θ*</h3>
+  <p>До рекомбинации фотоны и барионы колеблются как одна жидкость со скоростью звука</p>
+  \[ c_s=\frac{c}{\sqrt{3(1+R)}},\qquad R=\frac{3\rho_b}{4\rho_\gamma}\propto a,\qquad r_s(z)=\int_z^\infty\frac{c_s\,dz'}{H(z')}. \]
+  <p>На рекомбинации \(z_*\approx1090\) (подгонка Ху–Сугиямы, или точное решение уравнения Саха–Пиблса) получаем \(r_*\approx144\) Мпк, а его угол \(\theta_*=r_*/D_M(z_*)\). Положение первого пика \(\ell_1\approx\ell_A(1-\varphi_1)\), \(\ell_A=\pi/\theta_*\approx302\), \(\varphi_1\approx0.27\) (Доран и Лилли).</p>
+  <p>В эпоху отрыва барионов \(z_d\approx1060\) звуковой горизонт \(r_d\approx147\) Мпк и служит линейкой BAO. Подгонка Айзенштейна–Ху для \(z_d\) даёт около 1020, потому что определение отличается. Поэтому код берёт \(z_d\) Planck.</p>
+  <p class="chk">Проверка: \(100\theta_*=1.0411\), Planck 2018 — \(1.04110\pm0.00031\). Это измерение с точностью 0.03 %, лучшее в космологии.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 6</span> Плоскость (Ω_m, Ω_Λ)</h3>
+  <p>При \(\Omega_r=0\) уравнение \(E^2(a)=\Omega_ma^{-3}+\Omega_\Lambda+(1-\Omega_m-\Omega_\Lambda)a^{-2}\) обращается в ноль в точке поворота. Решение кубического уравнения даёт границы:</p>
+  \[ \text{вечное расширение при }\Omega_m\gt1:\quad \Omega_\Lambda\gt4\Omega_m\cos^3\!\Big[\tfrac13\arccos\tfrac{1-\Omega_m}{\Omega_m}+\tfrac{4\pi}{3}\Big], \]
+  \[ \text{нет Большого взрыва}:\quad \Omega_\Lambda\ge4\Omega_m\,\mathrm{cosh}^3\!\Big[\tfrac13\,\mathrm{arccosh}\tfrac{1-\Omega_m}{\Omega_m}\Big]\quad(\Omega_m\le\tfrac12). \]
+  <p>Ускорение сегодня: \(q_0=\Omega_m/2-\Omega_\Lambda\lt0\). Код находит те же границы независимо, по смене знака \(E^2\), и интегрирует \(a(t)\).</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 7</span> Рост структуры и приближение Зельдовича</h3>
+  <p>Малый контраст плотности \(\delta\) на масштабах меньше горизонта подчиняется уравнению</p>
+  \[ \ddot\delta+2H\dot\delta=4\pi G\bar\rho_m\delta\ \Longleftrightarrow\ D''+\Big(2+\frac{d\ln H}{d\ln a}\Big)D'-\frac32\Omega_m(a)D=0, \]
+  <p>где штрих — \(d/d\ln a\). В мире Эйнштейна–де Ситтера \(D=a\). Скорость роста хорошо описывается \(f\approx\Omega_m(a)^{0.55}\) (Линдер).</p>
+  <p>Зельдович предложил продолжить линейное смещение и после того, как \(\delta\sim1\): \(\mathbf x=\mathbf q-D(a)\nabla\Phi(\mathbf q)\), \(\nabla^2\Phi=\delta_{\rm lin}\). Плотность бесконечна там, где траектории пересекаются: так появляются блины и нити. В Фурье: \(\mathbf s_k=i\mathbf k\,\delta_k/k^2\).</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 8</span> Кривая вращения</h3>
+  <p>Экспоненциальный диск \(\Sigma=\Sigma_0e^{-R/R_d}\) (Фримен, 1970):</p>
+  \[ v^2=4\pi G\Sigma_0R_dy^2\big[I_0(y)K_0(y)-I_1(y)K_1(y)\big],\qquad y=\frac{R}{2R_d}, \]
+  <p>максимум при \(R\approx2.15R_d\). Балдж Хернквиста: \(v^2=GM_bR/(R+a)^2\). Гало NFW:</p>
+  \[ v^2=\frac{GM_{200}}{R}\,\frac{\ln(1+cx)-cx/(1+cx)}{\ln(1+c)-c/(1+c)},\qquad x=\frac{R}{r_{200}},\quad M_{200}=\frac{4\pi}{3}200\rho_cr_{200}^3. \]
+  <p>Без гало скорость за пределами диска падает как \(R^{-1/2}\), а наблюдаемая кривая почти плоская.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 9</span> Фит BAO и правдоподобие</h3>
+  <p>Каждое измерение — \(D_X(z)/r_d=\big(c/H_0r_d\big)\cdot f_X(z;\Omega_m,\Omega_\Lambda)\). Амплитуда \(A=c/(H_0r_d)\) входит линейно, поэтому минимум по ней берётся аналитически:</p>
+  \[ \chi^2(A)=\sum\frac{(d_i-Af_i)^2}{\sigma_i^2},\qquad \hat A=\frac{\sum d_if_i/\sigma_i^2}{\sum f_i^2/\sigma_i^2}. \]
+  <p>Контуры 68 % и 95 % для двух параметров: \(\Delta\chi^2=2.30\) и \(6.18\). Параметр сдвига \(R\) не зависит ни от \(H_0\), ни от \(r_d\), поэтому сочетается с BAO без лишних предположений.</p>
+  <p class="chk">Проверка: плоский фит DESI в коде даёт \(\Omega_m\) и \(hr_d\) в пределах ошибок опубликованных \(0.295\pm0.015\) и \(101.8\pm1.3\) Мпк.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 10</span> Размер замкнутой Вселенной и Большой разрыв</h3>
+  <p>Для замкнутой: \(R_{\rm curv}=c/(H_0\sqrt{-\Omega_k})\), объём 3-сферы \(2\pi^2R^3\). Отношение к объёму наблюдаемой части \(\tfrac43\pi\chi_p^3\) — нижняя граница числа таких объёмов.</p>
+  <p>Фантомная энергия \(w\lt-1\): если она доминирует, \(H\propto a^{3|1+w|/2}\), и до разрыва остаётся</p>
+  \[ t_{\rm rip}-t=\frac{2}{3|1+w|\,H}. \]
+  <p>С веществом Колдуэлл и др. (2003) дают приближение \(\frac{2}{3|1+w|}H_0^{-1}(1-\Omega_m)^{-1/2}\). Код интегрирует \(a(t)\) численно.</p></article>
+
+  <article class="box"><h3><span class="boxn">Блок 11</span> Как это считает код и где пределы</h3>
+  <ul>
+    <li>Интегралы по \(\ln a\) от \(10^{-9}\) до \(10^3\) методом Симпсона, 9000 узлов. Начало в эпоху излучения задано аналитически.</li>
+    <li>Одно массивное нейтрино 0.06 эВ и \(N_{\rm eff}=3.046\), как в базовой модели Planck.</li>
+    <li>\(z_*\) по подгонке Ху–Сугиямы, точность около 0.2 %. Для \(\theta_*\) и \(r_d\) берутся \(z_*,z_d\) Planck.</li>
+    <li>Космическая паутина: двумерная игрушка без нормировки на \(\sigma_8\), только для формы.</li>
+    <li>Корреляции между измерениями DESI не учтены; это сдвигает фит на десятые доли σ.</li>
+    <li>Тёмная энергия с постоянным \(w\). Модели \(w_0w_a\), на которые намекает DESI 2024 (около 3σ), сюда не входят.</li>
+  </ul></article>
+</section>
+
+<section id="proverki" class="sec">
+  <div class="sec-head"><p class="eyebrow">Проверки</p><h2>Сходится ли это с измерениями</h2>
+  <p class="sec-lead">Каждая строка считается в браузере тем же кодом, что и графики. Допуски у наблюдательных величин — их ошибки, у подгонок — их известная точность.</p></div>
+  <div class="btns"><span class="pill" id="chkPill">Считается…</span><button id="chkRun" class="btn">Пересчитать</button></div>
+  <div class="table-wrap"><table class="est small" id="chkTable"><thead><tr><th>Проверка</th><th class="num">Код</th><th class="num">Эталон</th><th class="num">Отклонение</th><th class="num">Допуск</th><th>Статус</th></tr></thead><tbody></tbody></table></div>
+  <footer class="foot">Источники: Planck Collaboration VI (2020); DESI Collaboration (2024), BAO DR1; Riess et al. (2022); Freedman et al. (2021); Eilers et al. (2019); Shull, Smith, Danforth (2012); Macquart et al. (2020); Fixsen (2009); Cooke et al. (2018); Davis, Lineweaver (2004); Felten, Isaacman (1986); Carroll, Press, Turner (1992); Linder (2005); Hu, Sugiyama (1996); Eisenstein, Hu (1998); Doran, Lilley (2002); Freeman (1970); Navarro, Frenk, White (1997); Caldwell, Kamionkowski, Weinberg (2003); Vardanyan, Trotta, Silk (2011). Значения выписаны из этих работ без повторной сверки: перед цитированием проверьте их по первоисточникам.</footer>
+</section>
+</main>

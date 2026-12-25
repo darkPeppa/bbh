@@ -1,0 +1,26 @@
+/* Космология: та же система, холодный акцент вместо тепла аккреции. */
+:root { --accent: #8ab8ec; --accent-ink: #0b1220; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --accent: #1f5ea8; --accent-ink: #ffffff; } }
+:root[data-theme="light"] { --accent: #1f5ea8; --accent-ink: #ffffff; }
+:root[data-theme="dark"] { --accent: #8ab8ec; --accent-ink: #0b1220; }
+.nav { align-items: center; }
+.nav-sp { flex: 1; }
+.nav-out { color: var(--fg); font-weight: 600; }
+.pill.small { font-size: .72rem; padding: 2px 9px; }
+.btn.small { font-size: .74rem; padding: 2px 9px; }
+.ledger { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-family: var(--f-ui); font-size: .84rem; }
+.lrow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 6.5rem minmax(0, 14rem); gap: 12px; align-items: center; }
+.ln { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ln .key { flex: none; border-radius: 2px; margin: 0; }
+.lbar { height: 8px; background: var(--surface-2); border-radius: 2px; overflow: hidden; min-width: 0; }
+.lbar i { display: block; height: 100%; border-radius: 2px; }
+.lv { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--fg-2); text-align: right; white-space: nowrap; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.tier { border: 1px solid var(--rule); border-left-width: 3px; border-radius: 4px; padding: 10px 14px; font-family: var(--f-ui); font-size: .84rem; color: var(--fg-2); min-width: 0; }
+.tier b { color: var(--fg); font-size: .9rem; }
+.tier ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.tier.good { border-left-color: var(--good); }
+.tier.mid { border-left-color: var(--s1); }
+.tier.hyp { border-left-color: var(--s4); }
+.tier.spec { border-left-color: var(--s8); }
+@media (max-width: 720px) { .lrow { grid-template-columns: minmax(0, 1fr) 5.5rem; } .lrow .lbar { grid-column: 1 / -1; grid-row: 2; } .lrow .lv:last-child { grid-column: 1 / -1; text-align: left; } }

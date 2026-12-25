@@ -1,0 +1,666 @@
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Лаборатория чёрной дыры</a>
+    <div class="ctl-group">
+      <label class="ctl" for="gM"><span class="ctl-k">Масса <span class="ctl-v" id="gMv"></span></span>
+        <input id="gM" type="range" min="-20" max="11" step="0.01" value="6.633"></label>
+      <label class="ctl ctl-s" for="ga"><span class="ctl-k">Спин a/M <span class="ctl-v" id="gav"></span></span>
+        <input id="ga" type="range" min="0" max="0.998" step="0.002" value="0"></label>
+      <label class="ctl ctl-s" for="gQ"><span class="ctl-k">Заряд Q/M <span class="ctl-v" id="gQv"></span></span>
+        <input id="gQ" type="range" min="0" max="0.99" step="0.01" value="0"></label>
+      <label class="ctl ctl-p" for="gP"><span class="ctl-k">Объект</span>
+        <select id="gP"></select></label>
+    </div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#ocenki">Оценки</a><a href="#metrika">Метрика</a><a href="#orbity">Частицы</a><a href="#padenie">Падение</a><a href="#obstrel">Обстрел</a><a href="#linza">Линза</a><a href="#sistemy">Наблюдатели</a><a href="#hoking">Хокинг</a><a href="#golografiya">Голография</a><a href="#mashina">Машина времени</a><a href="#vyvody">Решения</a><a href="#proverki">Проверки</a><span class="bh-to-cosmo"></span>
+    </nav>
+  </div>
+</div>
+
+<main id="top" class="page">
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Метрика Керра–Ньюмана · геодезические · G = c = 1</p>
+    <h1>Лаборатория чёрной дыры</h1>
+    <p class="lead">Траектории и лучи ниже получены численным решением уравнений геодезических в заданной метрике, а не подрисованы. Масса меняет только масштаб в СИ: форма орбит зависит от \(r/M\), а приливы, температура и время жизни зависят от \(M\) напрямую. Тяните картинку, чтобы облететь дыру.</p>
+    <dl class="tiles" id="heroTiles"></dl>
+    <p class="status-line" id="heroCheck">Проверки считаются…</p>
+  </div>
+  <figure class="plate hero-plate">
+    <div class="canvas-box" id="heroLens"></div>
+    <figcaption>Трассировка лучей: диск Пейджа–Торна с красным смещением \(g^4\), вид камеры на \(r_o=40M\). Левая сторона ярче, потому что вещество там летит к наблюдателю.</figcaption>
+  </figure>
+</header>
+
+<section id="ocenki" class="sec">
+  <div class="sec-head"><p class="eyebrow">Оценки</p><h2>Что значит эта масса в метрах, секундах и кельвинах</h2>
+  <p class="sec-lead">Таблица пересчитывается при движении слайдера массы. Столбец «Для сравнения» переводит число в знакомый масштаб. Формулы выведены в разделе «Решения».</p></div>
+  <div class="table-wrap"><table class="est" id="estTable"><thead><tr><th>Величина</th><th>Формула</th><th class="num">Значение</th><th>Для сравнения</th></tr></thead><tbody></tbody></table></div>
+  <div class="row-ctl">
+    <label class="ctl" for="estD"><span class="ctl-k">Расстояние до дыры <span class="ctl-v" id="estDv"></span></span><input id="estD" type="range" min="1" max="10" step="0.01" value="3.918"></label>
+    <label class="ctl" for="estMd"><span class="ctl-k">Темп аккреции, доля Эддингтона <span class="ctl-v" id="estMdv"></span></span><input id="estMd" type="range" min="-3" max="0" step="0.01" value="0"></label>
+  </div>
+  <h3>Как величины зависят от массы</h3>
+  <p class="note">Вертикальная линия показывает выбранную массу. Клик по графику меняет массу на всей странице.</p>
+  <div class="multi" id="massPlots"></div>
+  <div class="two">
+    <div><h3>Температура диска по радиусу</h3><p class="note">Поток Пейджа–Торна при текущих \(M,a,Q\) и темпе аккреции. Пик лежит чуть дальше ISCO.</p><div class="plot" id="pDisk"></div></div>
+    <div><h3>Радиусы при раскрутке</h3><p class="note">Горизонт, фотонная орбита и ISCO против спина. Проградная и ретроградная ветви расходятся до \(M\) и \(9M\).</p><div class="plot" id="pSpin"></div></div>
+  </div>
+</section>
+
+<section id="metrika" class="sec">
+  <div class="sec-head"><p class="eyebrow">Метрика</p><h2>Геометрия вокруг горизонта</h2>
+  <p class="sec-lead">\(ds^2=-\frac{\Delta}{r^2}\,dt^2+\frac{r^2}{\Delta}\,dr^2+r^2d\Omega^2\) при \(a=0\), где \(\Delta=r^2-2Mr+Q^2\). В координатах Шварцшильда \(g_{rr}\) расходится на горизонте. Это дефект координат: в координатах Эддингтона–Финкельштейна справа конусы проходят горизонт гладко. Сингулярность кривизны только одна, при \(r=0\).</p></div>
+  <div class="two">
+    <div><h3>Компоненты метрики</h3><p class="note">Горизонт — там, где \(g_{tt}\) проходит через ноль. Кривизна там конечна.</p><div class="plot" id="pMetric"></div></div>
+    <div><h3>Кривизна Кречмана</h3><p class="note">\(K=R_{abcd}R^{abcd}=48M^2/r^6\) при \(a=Q=0\): конечна на горизонте и падает при росте массы как \(1/M^4\).</p><div class="plot" id="pKretsch"></div></div>
+  </div>
+  <div class="two">
+    <figure class="plate"><div class="canvas-box" id="cFlamm"></div><figcaption>Вложение пространственного сечения \(t=\text{const}\), экватор (параболоид Фламма при \(Q=0\)). Тяните, чтобы вращать. Кольца: горизонт, фотонная сфера, ISCO.</figcaption></figure>
+    <figure class="plate"><div class="canvas-box" id="cCones"></div><figcaption>Световые конусы в \((r,T)\), где \(T=v-r\). Наведите курсор, чтобы поставить конус. Под горизонтом обе границы конуса идут к меньшему \(r\). Спин здесь не учитывается.</figcaption></figure>
+  </div>
+</section>
+
+<section id="orbity" class="sec">
+  <div class="sec-head"><p class="eyebrow">Частицы</p><h2>Геодезические разных частиц</h2>
+  <p class="sec-lead">Нажмите на поле и потяните, чтобы запустить частицу: длина стрелки задаёт локальную скорость (150 пикселей — почти \(c\)). Масса покоя в уравнения не входит, важны только \(E/m\) и \(L/m\). Нейтрино и фотон с одним \(b\) летят почти по одной кривой. Разделить частицы может только заряд, и лишь если заряжена дыра.</p></div>
+  <div class="sim">
+    <figure class="plate sim-main">
+      <div class="canvas-box tall" id="cOrbit"></div>
+      <figcaption id="orbitCap">Кольца: горизонт, эргоповерхность (при спине), фотонные орбиты, ISCO.</figcaption>
+    </figure>
+    <div class="side">
+      <div class="seg" id="oKind" role="group" aria-label="Тип частицы">
+        <button data-k="massive" class="on">Массивная</button><button data-k="photon">Фотон</button><button data-k="charged">Заряженная</button>
+      </div>
+      <label class="ctl" id="oQmWrap" for="oQm" hidden><span class="ctl-k">Заряд на массу, q/m <span class="ctl-v" id="oQmv"></span></span><input id="oQm" type="range" min="-3" max="3" step="0.05" value="0.8"></label>
+      <p class="ctl-k">Готовые сценарии</p>
+      <div class="chips" id="oPresets"></div>
+      <div class="row-ctl tight">
+        <label class="ctl" for="oSpeed"><span class="ctl-k">Скорость показа <span class="ctl-v" id="oSpeedv"></span></span><input id="oSpeed" type="range" min="0" max="2.5" step="0.01" value="1.3"></label>
+        <label class="ctl" for="oZoom"><span class="ctl-k">Поле зрения <span class="ctl-v" id="oZoomv"></span></span><input id="oZoom" type="range" min="4" max="120" step="1" value="28"></label>
+      </div>
+      <label class="ctl ctl-sel" for="oClock"><span class="ctl-k">Чьи часы идут на экране</span>
+        <select id="oClock"><option value="ef">Время Эддингтона–Финкельштейна T = v − r</option><option value="t">Удалённый наблюдатель t (частицы замирают на горизонте)</option><option value="tau">Собственное τ каждой частицы</option></select></label>
+      <div class="btns"><button id="oPause" class="btn">Пауза</button><button id="oClear" class="btn">Очистить</button></div>
+    </div>
+  </div>
+  <div class="table-wrap"><table class="est small" id="oTable"><thead><tr><th>Частица</th><th class="num">E/m</th><th class="num">L/(mM)</th><th class="num">r сейчас</th><th class="num">r мин</th><th class="num">τ в СИ</th><th class="num">|ṙ² − R/r⁴|</th><th>Судьба</th></tr></thead><tbody></tbody></table></div>
+  <h3>Эффективный потенциал последней частицы</h3>
+  <p class="note">Движение разрешено там, где линия энергии выше \(V_+(r)\). Клик задаёт новую частицу с этими \(r\) и \(E\) и текущим \(L\).</p>
+  <div class="plot" id="pV"></div>
+  <div class="row-ctl">
+    <label class="ctl" for="oL"><span class="ctl-k">L/(mM) для клика <span class="ctl-v" id="oLv"></span></span><input id="oL" type="range" min="-12" max="12" step="0.01" value="3.9"></label>
+  </div>
+</section>
+
+<section id="padenie" class="sec">
+  <div class="sec-head"><p class="eyebrow">Падение</p><h2>Радиальное падение: три часа и приливы</h2>
+  <p class="sec-lead">Метрика Шварцшильда, \(a=Q=0\). Падающий пересекает горизонт за конечное собственное время, а удалённый наблюдатель этого не увидит: для него \(r-2M\propto e^{-t/2M}\). Масса задаёт секунды и приливы, но не форму кривых.</p></div>
+  <div class="row-ctl">
+    <label class="ctl" for="fR0"><span class="ctl-k">Старт из покоя на r₀ <span class="ctl-v" id="fR0v"></span></span><input id="fR0" type="range" min="2.2" max="30" step="0.1" value="8"></label>
+    <label class="ctl" for="fTau"><span class="ctl-k">Собственное время <span class="ctl-v" id="fTauv"></span></span><input id="fTau" type="range" min="0" max="1" step="0.001" value="0.75"></label>
+    <div class="btns"><button id="fPlay" class="btn">Пуск</button></div>
+  </div>
+  <dl class="tiles wide" id="fTiles"></dl>
+  <div class="two">
+    <figure class="plate"><div class="canvas-box" id="cPenrose"></div><figcaption>Конформная диаграмма, \(\tilde U=\arctan(\operatorname{arsinh}U/2)\), то же для \(V\). Свет идёт под 45°. Синий клин — будущий конус текущей точки. После горизонта весь клин упирается в сингулярность.</figcaption></figure>
+    <figure class="plate"><div class="canvas-box" id="cTide"></div><figcaption>Облако пыли вокруг падающего, уравнение девиации геодезических. Радиально растягивается, поперёк сжимается, объём сначала сохраняется. Коэффициент растяжения зависит только от \(r/M\), от массы зависит сила.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div><h3>Радиус по трём часам</h3><p class="note">Собственное \(\tau\) и \(v\) проходят горизонт, \(t\) уходит на бесконечность.</p><div class="plot" id="pClocks"></div></div>
+    <div><h3>Приливное ускорение на теле 2 м</h3><p class="note">\(\Delta a=2GMh/r^3\). Пунктир — 100 g, предел для человека. Лёгкая дыра убивает снаружи, тяжёлая пропускает горизонт незаметно.</p><div class="plot" id="pTide"></div></div>
+  </div>
+  <div class="two">
+    <div><h3>Скорость относительно неподвижных наблюдателей</h3><p class="note">Выражена в долях \(c\): стремится к 1 на горизонте при любом старте.</p><div class="plot" id="pShell"></div></div>
+    <div><h3>Что видит удалённый наблюдатель</h3><p class="note">Частотный фактор \(\nu_\infty/\nu_{\rm em}\) радиального сигнала от падающего. Сигнал гаснет экспоненциально, поэтому дыра быстро становится чёрной.</p><div class="plot" id="pRed"></div></div>
+  </div>
+</section>
+
+<section id="obstrel" class="sec">
+  <div class="sec-head"><p class="eyebrow">Обстрел</p><h2>Сечение захвата прямым обстрелом</h2>
+  <p class="sec-lead">Пучок летит слева параллельно оси, прицельный параметр случайный и равномерный. Судьбу каждой частицы решает её геодезическая. Измеренный порог захвата и сечение сравниваются с теорией прямо во время стрельбы. При спине порог становится асимметричным: летящие по вращению подходят ближе.</p></div>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box tall" id="cFire"></div><figcaption>Оранжевые — захваченные, голубые — рассеянные. Пунктир: \(\pm b_c\) теории.</figcaption></figure>
+    <div class="side">
+      <div class="seg" id="fKind" role="group" aria-label="Снаряды"><button data-k="photon">Фотоны</button><button data-k="massive" class="on">Массивные</button></div>
+      <label class="ctl" id="fVw" for="fV"><span class="ctl-k">Скорость на бесконечности v∞/c <span class="ctl-v" id="fVv"></span></span><input id="fV" type="range" min="0.15" max="0.995" step="0.005" value="0.6"></label>
+      <label class="ctl" for="fBm"><span class="ctl-k">Ширина пучка, в единицах b_c <span class="ctl-v" id="fBmv"></span></span><input id="fBm" type="range" min="1.05" max="2.5" step="0.01" value="1.6"></label>
+      <label class="ctl" for="fRate"><span class="ctl-k">Частиц в секунду <span class="ctl-v" id="fRatev"></span></span><input id="fRate" type="range" min="1" max="120" step="1" value="30"></label>
+      <div class="btns"><button id="fFire" class="btn">Остановить</button><button id="fSalvo" class="btn">Залп 200</button><button id="fReset" class="btn">Сбросить</button></div>
+      <table class="stats" id="fStats"></table>
+    </div>
+  </div>
+  <div class="three">
+    <div><h3>Вероятность захвата от b</h3><p class="note">Столбики — стрельба. Теория даёт ступеньку 1→0 на \(b_c\).</p><div class="plot" id="pHist"></div></div>
+    <div><h3>Угол рассеяния от b</h3><p class="note">Точки — каждая рассеянная частица, линия — интегрирование из \(r=3000M\).</p><div class="plot" id="pAngle"></div></div>
+    <div><h3>Сечение от скорости</h3><p class="note">\(\sigma(v_\infty)\), при \(a=Q=0\) в замкнутой форме. Точка — измерение текущего обстрела.</p><div class="plot" id="pSigma"></div></div>
+  </div>
+  <div class="feed">
+    <h3>Что поглощённые частицы делают с дырой</h3>
+    <p class="note">Если каждая частица несёт \(m=10^{-3}M\), пересчитываем \(M\) и \(J\) по захваченным \(E\) и \(L\). Площадь горизонта не должна уменьшаться (теорема Хокинга); для этого требуется \(E-\Omega_H L\ge0\) у каждой захваченной частицы.</p>
+    <dl class="tiles wide" id="fFeed"></dl>
+  </div>
+</section>
+
+<section id="linza" class="sec">
+  <div class="sec-head"><p class="eyebrow">Линза</p><h2>Гравитационное линзирование</h2>
+  <p class="sec-lead">При \(a=Q=0\) картинка строится мгновенно: луч лежит в плоскости, поэтому хватает таблицы \(u(\varphi)\) на 1800 углов. При спине или заряде включается полная трассировка в метрике Керра–Ньюмана: она идёт в фоне, от грубого изображения к точному. Наведите курсор на изображение, чтобы увидеть путь луча.</p></div>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box lens" id="cLens"></div><figcaption id="lensCap">Тяните, чтобы облететь дыру.</figcaption></figure>
+    <div class="side">
+      <label class="ctl" for="lRo"><span class="ctl-k">Камера на r <span class="ctl-v" id="lRov"></span></span><input id="lRo" type="range" min="8" max="400" step="1" value="40"></label>
+      <label class="ctl" for="lFov"><span class="ctl-k">Поле зрения <span class="ctl-v" id="lFovv"></span></span><input id="lFov" type="range" min="4" max="110" step="1" value="58"></label>
+      <label class="ctl" for="lInc"><span class="ctl-k">Наклон камеры к оси диска <span class="ctl-v" id="lIncv"></span></span><input id="lInc" type="range" min="2" max="178" step="1" value="80"></label>
+      <label class="ctl" for="lOut"><span class="ctl-k">Внешний край диска <span class="ctl-v" id="lOutv"></span></span><input id="lOut" type="range" min="6" max="40" step="0.5" value="18"></label>
+      <div class="checks">
+        <label for="lDisk"><input id="lDisk" type="checkbox" checked> Диск</label>
+        <label for="lRings"><input id="lRings" type="checkbox"> Кольца диска через 5M</label>
+        <label for="lGrid"><input id="lGrid" type="checkbox"> Сетка на небе</label>
+        <label for="lShadow"><input id="lShadow" type="checkbox"> Контур тени</label>
+        <label for="lSrc"><input id="lSrc" type="checkbox"> Галактика за дырой</label>
+      </div>
+      <label class="ctl" for="lBeta"><span class="ctl-k">Смещение галактики от оси <span class="ctl-v" id="lBetav"></span></span><input id="lBeta" type="range" min="0" max="40" step="0.1" value="0"></label>
+      <div class="btns"><button id="lRing" class="btn">Кольцо Эйнштейна</button><button id="lFace" class="btn">Диск сверху</button></div>
+      <div class="ray"><div class="canvas-box ray-box" id="cRay"></div><dl class="ray-read" id="rayRead"></dl></div>
+    </div>
+  </div>
+  <div class="two">
+    <div><h3>Угол отклонения \(\alpha(b)\)</h3><p class="note">Точное решение через эллиптические интегралы и два предела. Слабое поле отказывает у \(b\approx20M\), сильное работает вблизи \(b_c\).</p><div class="plot" id="pAlpha"></div></div>
+    <div><h3>Форма тени при текущих \(a,Q\)</h3><p class="note">Кривая Бардина: в плоскости неба \((\alpha,\beta)\), камера в экваториальной плоскости. Спин смещает и сплющивает тень.</p><div class="plot" id="pShadow"></div></div>
+  </div>
+</section>
+
+<section id="sistemy" class="sec">
+  <div class="sec-head"><p class="eyebrow">Наблюдатели</p><h2>Один и тот же объект в разных системах отсчёта</h2>
+  <p class="sec-lead">Геометрия одна, а измерения разные: они зависят от того, как движется наблюдатель. Метрика здесь шварцшильдова, \(a=Q=0\). Важное различие: система отсчёта — это реальные часы и линейки наблюдателя, а координаты — лишь способ подписать события.</p></div>
+
+  <h3>Что видит наблюдатель своими глазами</h3>
+  <p class="note">Лучи трассируются назад из камеры каждого наблюдателя. Неподвижный держится на месте двигателем, падающий свободно падает с покоя на бесконечности, орбитальный идёт по круговой геодезической. На одном и том же радиусе картина неба совсем разная. Тяните, чтобы осмотреться. Неподвижному у горизонта и падающему под горизонтом всё впереди кажется чёрным: звёзды там, куда ведёт кнопка «Посмотреть назад».</p>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box" id="cObs" style="touch-action:none;cursor:grab"></div></figure>
+    <div class="side">
+      <div class="seg" id="obMode" role="group" aria-label="Наблюдатель"><button data-k="static">Неподвижный</button><button data-k="fall" class="on">Падающий</button><button data-k="orbit">На орбите</button></div>
+      <label class="ctl" for="obR"><span class="ctl-k">Радиус <span class="ctl-v" id="obRv"></span></span><input id="obR" type="range" min="-0.456" max="1.7" step="0.002" value="0.778"></label>
+      <div class="chips" id="obStops"><button data-r="20">20M</button><button data-r="6">ISCO</button><button data-r="3">3M</button><button data-r="2.03">У горизонта</button><button data-r="1">Внутри, 1M</button></div>
+      <label class="ctl" for="obFov"><span class="ctl-k">Поле зрения <span class="ctl-v" id="obFovv"></span></span><input id="obFov" type="range" min="30" max="150" step="1" value="100"></label>
+      <div class="checks"><label for="obDisk"><input id="obDisk" type="checkbox" checked> Диск</label><label for="obShift"><input id="obShift" type="checkbox" checked> Сдвиг частоты</label></div>
+      <div class="btns"><button id="obBack" class="btn">Посмотреть назад</button></div>
+      <dl class="tiles" id="obT"></dl>
+    </div>
+  </div>
+  <div class="two">
+    <div><h3>Радиус тени для двух наблюдателей</h3><p class="note">На горизонте неподвижному почти всё небо кажется чёрным, а падающему тень занимает лишь малую часть неба. Причина — аберрация: в одной и той же точке их скорости различаются почти на \(c\). Неподвижных наблюдателей под горизонтом нет.</p><div class="plot" id="pObShadow"></div></div>
+    <div><h3>Темп часов относительно далёкого наблюдателя</h3><p class="note">Неподвижный: только гравитационное замедление. На орбите к нему добавляется скорость. Падающий считает \(d\tau/dt=f\). Ни один из них своё время странным не ощущает.</p><div class="plot" id="pObClock"></div></div>
+  </div>
+
+  <h3>Река пространства</h3>
+  <p class="note">В координатах Пенлеве–Гулльстранда пространство плоское и как будто течёт к дыре со скоростью \(\sqrt{2M/r}\), а свет плывёт в нём со скоростью \(c\). На горизонте течение достигает \(c\), поэтому свет, плывущий наружу, стоит на месте. Под горизонтом его сносит к центру. Кликните, чтобы дать вспышку: фронты рассчитаны как настоящие геодезические. Река — наглядная модель, а не отдельная физика.</p>
+  <figure class="plate"><div class="canvas-box" id="cRiver" style="aspect-ratio:16/8"></div></figure>
+
+  <h3>Одно падение на четырёх картах</h3>
+  <p class="note">Жёлтая линия — одна и та же частица, синий клин — будущий световой конус в той же точке. Карта Шварцшильда не покрывает горизонт: \(t\) уходит в бесконечность и под горизонтом возвращается сверху, а конус поворачивается набок. На остальных картах частица проходит горизонт гладко. Частица одна, физических событий тоже одно множество.</p>
+  <figure class="plate"><div class="canvas-box" id="cCoords" style="aspect-ratio:16/11"></div></figure>
+  <label class="ctl" for="obTau" style="margin-top:10px"><span class="ctl-k">Собственное время падающего <span class="ctl-v" id="obTauv"></span></span><input id="obTau" type="range" min="0" max="1" step="0.0005" value="0.985"></label>
+  <dl class="tiles wide" id="obCT"></dl>
+
+  <h3>Что падающий видит снаружи</h3>
+  <p class="note">Популярная картинка «вся история Вселенной пролетит перед глазами» неверна для свободно падающего. Свет снаружи приходит к нему красносмещённым, а не синим. Он успевает увидеть лишь конечный отрезок внешней истории.</p>
+  <div class="two">
+    <div><div class="plot" id="pObFreq"></div></div>
+    <div><div class="plot" id="pObSeen"></div><p class="note" id="obSeenN"></p></div>
+  </div>
+</section>
+
+<section id="hoking" class="sec">
+  <div class="sec-head"><p class="eyebrow">Излучение Хокинга</p><h2>Как горизонт излучает и что доходит до нас</h2>
+  <p class="sec-lead">Здесь считается всё, кроме самого факта теплового состояния у горизонта: его даёт отдельный расчёт Боголюбова ниже. Спектр получается решением волнового уравнения на барьере для каждого спина и момента. Результат сходится с таблицами Пейджа (1976). Излучение Хокинга пока никто не наблюдал: для звёздных дыр оно намного слабее реликтового фона.</p></div>
+
+  <h3>Излучение как тепловые попытки пройти барьер</h3>
+  <p class="note">Каждый квант — случайная попытка с тепловой заселённостью \(1/(e^{8\pi M\omega}\mp1)\) и вероятностью пройти барьер \(\Gamma_{s\ell}(\omega)\). На самом деле отражается почти всё. Чтобы гистограмма набиралась быстро, безнадёжные попытки прорежены с весами, которые в точности сохраняют распределение прошедших: доля отражённых на картинке занижена, спектр — нет. Направления разлёта условные, но распределение прошедших по энергии — настоящее.</p>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box" id="cHawk" style="aspect-ratio:16/11"></div></figure>
+    <div class="side">
+      <div class="seg" id="kSpin" role="group" aria-label="Спин"><button data-k="0">Скаляр</button><button data-k="0.5">ν</button><button data-k="1" class="on">Фотон</button><button data-k="2">Гравитон</button></div>
+      <label class="ctl" for="kRate"><span class="ctl-k">Попыток в секунду показа <span class="ctl-v" id="kRatev"></span></span><input id="kRate" type="range" min="1" max="400" step="1" value="60"></label>
+      <label class="ctl" for="kL"><span class="ctl-k">Момент l на графике барьера <span class="ctl-v" id="kLv"></span></span><input id="kL" type="range" min="0" max="4" step="1" value="0"></label>
+      <div class="btns"><button id="kBurst" class="btn">Ещё 20 000 попыток</button></div>
+      <dl class="tiles" id="kT"></dl>
+    </div>
+  </div>
+  <div class="two">
+    <div><h3>Барьер в черепашьей координате</h3><p class="note">Потенциал Редже–Уилера. Слева горизонт, справа бесконечность. Волна с \(\omega^2\) ниже пика проходит лишь туннелированием.</p><div class="plot" id="pKV"></div></div>
+    <div><h3>Прозрачность барьера</h3><p class="note">Малые \(\omega\) и большие \(l\) почти не проходят. Поэтому фотоны и особенно гравитоны излучаются намного слабее чёрного тела.</p><div class="plot" id="pKG"></div></div>
+    <div><h3>Спектр излучённых квантов</h3><p class="note">Столбики — опыт на пластинке выше, линия — точный интеграл. Они должны совпасть при большом числе попыток.</p><div class="plot" id="pKD"></div></div>
+    <div><h3>Сечение поглощения</h3><p class="note">Малые частоты: скаляр поглощается всей площадью горизонта. Большие: все спины идут к геометрической тени \(27\pi M^2\).</p><div class="plot" id="pKSig"></div></div>
+  </div>
+
+  <h3>Откуда берётся температура</h3>
+  <p class="note">Волна, идущая от горизонта, для удалённого наблюдателя экспоненциально растянута: \(U=-e^{-\kappa u}\). Вакуум для падающего наблюдателя содержит только положительные частоты по \(U\). Для часов \(u\) в той же функции появляются и отрицательные частоты. Их доля и задаёт спектр. Справа это честный численный Фурье-интеграл без подстановки ответа.</p>
+  <div class="two">
+    <div><div class="plot" id="pKChirp"></div></div>
+    <div><div class="plot" id="pKBogo"></div><p class="note" id="kBogoT"></p></div>
+  </div>
+
+  <h3>Кто реально излучается при этой массе</h3>
+  <p class="note">Частица заметно излучается, только когда \(k_BT_H\gtrsim mc^2\). Для тяжёлых видов берётся безмассовый расчёт с той же степенью свободы и порог-ступенька. Заряд и масса в спектре не учтены, это оценка. Кварки и глюоны требуют отдельного расчёта адронизации, поэтому в сумму не входят.</p>
+  <div class="table-wrap"><table class="est small" id="kSpec"><thead><tr><th>Вид</th><th class="num">Спин</th><th class="num">mc²</th><th>Излучается</th><th class="num">P·M²</th><th class="num">Мощность</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Неподвижный видит жар, падающий нет</h3>
+  <p class="note">Неподвижный наблюдатель у горизонта измеряет температуру \(T_H/\sqrt f\), и она расходится на горизонте. Это почти точно его собственная температура Унру от ускорения двигателя. Для падающего такого жара нет: температура зависит от системы отсчёта.</p>
+  <div class="plot" id="pObT"></div>
+</section>
+
+<section id="golografiya" class="sec">
+  <div class="sec-head"><p class="eyebrow">Голография</p><h2>Почему информация живёт на площади, а не в объёме</h2>
+  <p class="sec-lead">У идеи разная степень надёжности. Энтропия дыры \(S=A/4l_P^2\) следует из полуклассического расчёта Хокинга. Голографический принцип для произвольной области остаётся гипотезой. AdS/CFT — хорошо проверенная, но недоказанная гипотеза, и работает она в антидеситтеровом пространстве, а не в нашей Вселенной. Модели ниже игрушечные и считают только то, что подписано.</p></div>
+
+  <h3>Объём не заполнить: шар коллапсирует раньше</h3>
+  <p class="note">В шаре радиуса \(R\) самый дешёвый бит — квант с длиной волны около \(R\) и энергией \(\hbar c/R\). Биты добавляют массу, и при \(n\approx R^2/2l_P^2\) шар оказывается под собственным горизонтом. Ячеек объёма намного больше, но заполнить их нельзя. Порог растёт как площадь.</p>
+  <div class="two">
+    <div>
+      <figure class="plate"><div class="canvas-box" id="cBall"></div></figure>
+      <div class="row-ctl">
+        <label class="ctl" for="hR"><span class="ctl-k">Радиус шара <span class="ctl-v" id="hRv"></span></span><input id="hR" type="range" min="1" max="5" step="0.01" value="1.3"></label>
+        <label class="ctl" for="hN"><span class="ctl-k">Битов внутри <span class="ctl-v" id="hNv"></span></span><input id="hN" type="range" min="0" max="1" step="0.002" value="0.42"></label>
+      </div>
+      <div class="btns"><button id="hCollapse" class="btn">Довести до коллапса</button></div>
+      <dl class="tiles wide" id="hBallT"></dl>
+    </div>
+    <div>
+      <figure class="plate"><div class="canvas-box" id="cPix"></div></figure>
+      <div class="row-ctl">
+        <label class="ctl" for="hM"><span class="ctl-k">Масса игрушечной дыры <span class="ctl-v" id="hMv"></span></span><input id="hM" type="range" min="1" max="12" step="0.01" value="5"></label>
+      </div>
+      <div class="btns"><button id="hAdd" class="btn">Бросить бит</button><button id="hSub" class="btn">Испарить бит</button></div>
+      <dl class="tiles wide" id="hPixT"></dl>
+      <p class="note" id="hPixReal"></p>
+      <p class="note">Каждая точка занимает \(4\ln2\,l_P^2\): столько площади прибавляет один бит. Расположение точек условно. Формула \(S=A/4\) задаёт только их число, но не говорит, что биты лежат именно так.</p>
+    </div>
+  </div>
+
+  <h3>Три закона роста и реальные объекты</h3>
+  <p class="note">Излучение на пороге коллапса несёт \(S\approx1.02\,(R/l_P)^{3/2}\), и даже это намного ниже площади. Объекты из таблицы лежат на графике ниже синей линии, дыра с пульта лежит прямо на ней.</p>
+  <div class="plot" id="pHoloS"></div>
+  <div class="table-wrap"><table class="est small" id="holoTable"><thead><tr><th>Объект</th><th class="num">Радиус</th><th class="num">S, k</th><th class="num">Предел Бекенштейна</th><th class="num">Предел площади</th><th class="num">S / площадь</th><th>Откуда S</th></tr></thead><tbody></tbody></table></div>
+
+  <h3>Голограмма в AdS: формула Рю–Такаянаги</h3>
+  <p class="note">Круг — срез трёхмерного AdS, окружность — его граница, где живёт двумерная CFT без гравитации. Энтропия зацепления дуги \(A\) равна длине кратчайшей кривой в объёме, делённой на \(4G\). Тяните концы дуги. Жёлтая область — часть объёма, которую можно восстановить из одной только дуги \(A\). В режиме дыры большая дуга «переключается» на кривую, охватывающую горизонт.</p>
+  <div class="two">
+    <div>
+      <figure class="plate"><div class="canvas-box sq" id="cRT"></div></figure>
+      <div class="seg" id="hRTMode" role="group" aria-label="Состояние" style="margin-top:10px"><button data-k="vac" class="on">Вакуум</button><button data-k="btz">Чёрная дыра BTZ</button></div>
+      <label class="ctl" id="hRpW" for="hRp" hidden style="margin-top:10px"><span class="ctl-k">Радиус горизонта r₊ <span class="ctl-v" id="hRpv"></span></span><input id="hRp" type="range" min="0.4" max="3" step="0.01" value="1"></label>
+    </div>
+    <div><div class="plot" id="pRT"></div><dl class="tiles wide" id="hRTT"></dl></div>
+  </div>
+
+  <h3>То же самое на сети из тензоров</h3>
+  <p class="note">Сеть на мозаике \(\{5,4\}\): точка — тензор, линия — связь, ноги на краю — кубиты границы. Для такой сети энтропия интервала ограничена числом разрезанных связей, а для идеальных и случайных тензоров равна ему. Код находит минимальный разрез максимальным потоком (оранжевый). Он идёт рядом с непрерывной геодезической (голубой пунктир) и растёт как логарифм, как в формуле выше. Тяните концы интервала по краю.</p>
+  <div class="two">
+    <div>
+      <figure class="plate"><div class="canvas-box sq" id="cNet"></div></figure>
+      <div class="seg" id="hNetD" role="group" aria-label="Размер сети" style="margin-top:10px"><button data-k="2">Малая</button><button data-k="3" class="on">Средняя</button><button data-k="4">Большая</button></div>
+    </div>
+    <div><div class="plot" id="pNet"></div><dl class="tiles wide" id="hNetT"></dl></div>
+  </div>
+
+  <h3>Кривая Пейджа: куда девается информация</h3>
+  <p class="note">Расчёт Хокинга даёт излучению всё большую энтропию, и в конце она превышает всё, что было в дыре. Если эволюция унитарна, энтропия излучения не может быть больше энтропии дыры, поэтому после времени Пейджа она обязана падать. Кривая здесь — оценка \(\min(S_{\rm BH},S_{\rm изл})\) для чёрного тела, а не расчёт: её форму воспроизводит формула островов в голографических моделях.</p>
+  <div class="two">
+    <div><div class="plot" id="pPage"></div>
+      <label class="ctl" for="hT" style="margin-top:10px"><span class="ctl-k">Время t/t_ev <span class="ctl-v" id="hTv"></span></span><input id="hT" type="range" min="0" max="1" step="0.001" value="0.568"></label></div>
+    <dl class="tiles wide" id="hPageT"></dl>
+  </div>
+</section>
+
+<section id="mashina" class="sec">
+  <div class="sec-head"><p class="eyebrow">Игра</p><h2>Найдите машину времени</h2>
+  <p class="sec-lead">Путешествие в своё прошлое — это замкнутая времениподобная кривая. Здесь их ищет расчёт: детектор проверяет метрику, голономию или кинематику объекта, а вы подбираете объекты и их свойства. В общей теории относительности такие решения есть. У каждого есть своя цена, и она открывается после находки.</p></div>
+  <div class="btns" style="justify-content:space-between"><span class="pill" id="tmScore"></span><button id="tmReset" class="btn">Сбросить прогресс</button></div>
+  <p class="note" id="tmToast" role="status" aria-live="polite" style="min-height:1.4em;margin-top:8px"></p>
+  <div class="goals" id="tmGoals"></div>
+  <p class="note" id="tmFinal" style="margin-top:12px;max-width:80ch"></p>
+
+  <h3>Верстак: объект и его метрика</h3>
+  <p class="note">Выберите объект, настройте его и ведите щуп по радиусу. В каждой точке показан световой конус в плоскости \((\varphi,t)\). Когда \(g_{\varphi\varphi}\lt0\), конус опрокидывается, и круг вокруг оси становится времениподобным: по нему можно обойти объект и вернуться раньше, чем вышли. Масса дыр берётся с пульта вверху страницы.</p>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box" id="cTm"></div></figure>
+    <div class="side">
+      <div class="chips picks" id="tmObjs" role="group" aria-label="Объект"></div>
+      <p class="note" id="tmLead"></p>
+      <div id="tmSliders" class="side"></div>
+      <label class="ctl" for="tmProbe"><span class="ctl-k">Щуп <span class="ctl-v" id="tmProbev"></span></span><input id="tmProbe" type="range" min="0" max="1" step="0.001"></label>
+      <span class="pill" id="tmVerdict" role="status"></span>
+      <dl class="tiles" id="tmT"></dl>
+    </div>
+  </div>
+  <div class="plot" id="pTmG" style="margin-top:14px"></div>
+
+  <h3>Арена: космические струны</h3>
+  <p class="note">Бесконечная прямая струна сводит задачу к плоскости: каждая струна вырезает из неё клин с углом \(8\pi G\mu/c^2\). Обход вокруг двух струн — произведение двух преобразований Лоренца. Если его след \(\tfrac12\mathrm{Tr}\lt-1\), перед вами пара Готта. Положение на поле влияет только на то, столкнутся ли струны.</p>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box" id="cArena" style="touch-action:none;cursor:crosshair"></div></figure>
+    <div class="side">
+      <div class="btns"><button id="aPair" class="btn">Тяжёлая пара</button><button id="aReal" class="btn">Реальные струны</button><button id="aDel" class="btn">Убрать</button><button id="aClear" class="btn">Очистить</button></div>
+      <label class="ctl" for="aGm"><span class="ctl-k">Масса Gμ/c² <span class="ctl-v" id="aGmv"></span></span><input id="aGm" type="range" min="-7" max="-0.62" step="0.01"></label>
+      <label class="ctl" for="aGamma"><span class="ctl-k">Лоренц-фактор γ <span class="ctl-v" id="aGammav"></span></span><input id="aGamma" type="range" min="0.001" max="7" step="0.001"></label>
+      <div class="checks"><label for="aLink"><input id="aLink" type="checkbox" checked> Менять все струны сразу</label></div>
+      <span class="pill" id="aVerdict" role="status"></span>
+      <dl class="tiles" id="aT"></dl>
+    </div>
+  </div>
+  <div class="plot" id="pArena" style="margin-top:14px"></div>
+
+  <h3>Диаграмма: кротовая нора и варп-пузыри</h3>
+  <p class="note">Здесь работает обычная специальная относительность. У норы одно устье слетало и вернулось, и по парадоксу близнецов его часы отстали. Вход через устье B выводит из устья A в прошлое. У варпа два сверхсветовых прыжка из разных систем отсчёта складываются в движение назад во времени. Метрика норы и пузыря нужна только для цены: сколько отрицательной энергии это требует.</p>
+  <div class="sim">
+    <figure class="plate sim-main"><div class="canvas-box" id="cTT"></div></figure>
+    <div class="side">
+      <div class="seg" id="ttMode" role="group" aria-label="Машина"><button data-k="worm" class="on">Кротовая нора</button><button data-k="warp">Варп-пузыри</button></div>
+      <div id="ttWorm" class="side">
+        <label class="ctl" for="wD"><span class="ctl-k">Между устьями <span class="ctl-v" id="wDv"></span></span><input id="wD" type="range" min="-2" max="2" step="0.01" value="0.7"></label>
+        <label class="ctl" for="wV"><span class="ctl-k">Скорость устья B <span class="ctl-v" id="wVv"></span></span><input id="wV" type="range" min="0.05" max="4" step="0.01" value="0.3"></label>
+        <label class="ctl" for="wT"><span class="ctl-k">Длительность полёта <span class="ctl-v" id="wTv"></span></span><input id="wT" type="range" min="-1" max="3" step="0.01" value="1"></label>
+        <label class="ctl" for="wB"><span class="ctl-k">Радиус горловины <span class="ctl-v" id="wBv"></span></span><input id="wB" type="range" min="-2" max="10" step="0.1" value="0"></label>
+      </div>
+      <div id="ttWarp" class="side" hidden>
+        <label class="ctl" for="xV"><span class="ctl-k">Скорость пузыря <span class="ctl-v" id="xVv"></span></span><input id="xV" type="range" min="0" max="2" step="0.005" value="0.3"></label>
+        <label class="ctl" for="xB"><span class="ctl-k">Скорость системы обратного прыжка <span class="ctl-v" id="xBv"></span></span><input id="xB" type="range" min="0" max="0.999" step="0.001" value="0.3"></label>
+      </div>
+      <span class="pill" id="ttVerdict" role="status"></span>
+      <dl class="tiles" id="ttT"></dl>
+    </div>
+  </div>
+
+  <h3>Цена каждого решения</h3>
+  <p class="note">Строка открывается после находки. Столбцы отвечают на вопрос, можно ли построить такое в реальности. Это оценка по современной литературе, не расчёт этой страницы.</p>
+  <div class="table-wrap"><table class="est small" id="tmCost"><thead><tr><th>Решение</th><th>Обычная материя</th><th>Конечный размер</th><th>Без голой сингулярности</th><th>Можно создать</th><th>Главная проблема</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="vyvody" class="sec derive">
+  <div class="sec-head"><p class="eyebrow">Решения</p><h2>Вывод каждой формулы</h2>
+  <p class="sec-lead">Блоки идут в логическом порядке и опираются друг на друга. Везде \(G=c=1\), сигнатура \((-,+,+,+)\), точка — производная по собственному времени, штрих — по \(r\) или \(\varphi\).</p></div>
+
+  <article class="box" id="box1"><h3><span class="boxn">Блок 1</span> Единицы и почему масса меняет только подписи</h3>
+  <p>При \(G=c=1\) масса имеет размерность длины и времени:</p>
+  \[ \frac{GM_\odot}{c^2}=1476.6\ \text{м},\qquad \frac{GM_\odot}{c^3}=4.925\ \text{мкс}. \]
+  <p>Метрика зависит от \(M\) только в сочетании \(r/M\). После замены \(r\to r/M,\ t\to t/M\) масса исчезает из уравнений геодезических, поэтому код считает при \(M=1\), а слайдер массы лишь умножает результат на \(GM/c^2\) и \(GM/c^3\). Размерные величины остаются зависимыми от массы: приливы \(\propto M^{-2}\), температура \(\propto M^{-1}\), время испарения \(\propto M^{3}\).</p></article>
+
+  <article class="box" id="box2"><h3><span class="boxn">Блок 2</span> Решение Шварцшильда из уравнений Эйнштейна</h3>
+  <p>Статичная сферически-симметричная метрика общего вида:</p>
+  \[ ds^2=-e^{2\alpha(r)}dt^2+e^{2\beta(r)}dr^2+r^2(d\theta^2+\sin^2\theta\,d\varphi^2). \]
+  <p>Ненулевые символы Кристоффеля:</p>
+  \[ \Gamma^t_{tr}=\alpha',\quad \Gamma^r_{tt}=e^{2(\alpha-\beta)}\alpha',\quad \Gamma^r_{rr}=\beta',\quad \Gamma^\theta_{r\theta}=\Gamma^\varphi_{r\varphi}=\tfrac1r, \]
+  \[ \Gamma^r_{\theta\theta}=-re^{-2\beta},\quad \Gamma^r_{\varphi\varphi}=-re^{-2\beta}\sin^2\theta,\quad \Gamma^\theta_{\varphi\varphi}=-\sin\theta\cos\theta,\quad \Gamma^\varphi_{\theta\varphi}=\cot\theta. \]
+  <p>Отсюда тензор Риччи:</p>
+  \[ R_{tt}=e^{2(\alpha-\beta)}\Big[\alpha''+\alpha'^2-\alpha'\beta'+\tfrac{2\alpha'}{r}\Big],\quad R_{rr}=-\alpha''-\alpha'^2+\alpha'\beta'+\tfrac{2\beta'}{r},\]
+  \[ R_{\theta\theta}=e^{-2\beta}\big[r(\beta'-\alpha')-1\big]+1. \]
+  <p>В вакууме \(R_{\mu\nu}=0\). Комбинация \(e^{2(\beta-\alpha)}R_{tt}+R_{rr}=\tfrac2r(\alpha'+\beta')=0\) даёт \(\beta=-\alpha\) (константу убирает перемасштабирование \(t\)). Подставляем в \(R_{\theta\theta}=0\):</p>
+  \[ e^{2\alpha}(2r\alpha'+1)=1\ \Longleftrightarrow\ \frac{d}{dr}\big(re^{2\alpha}\big)=1\ \Longrightarrow\ e^{2\alpha}=1-\frac{C}{r}. \]
+  <p>Константу задаёт слабое поле: \(g_{tt}\to-(1+2\phi)\) при \(\phi=-M/r\), значит \(C=2M\):</p>
+  \[ \boxed{ds^2=-f\,dt^2+\frac{dr^2}{f}+r^2d\Omega^2,\qquad f=1-\frac{2M}{r}.} \]
+  <p class="chk">Проверка: для Солнца \(2GM_\odot/c^2=2.953\) км, для Земли 8.87 мм. Тут же видно, что \(g_{rr}\) расходится при \(r=2M\), но инвариант Кречмана \(48M^2/r^6\) там конечен.</p></article>
+
+  <article class="box" id="box3"><h3><span class="boxn">Блок 3</span> Геодезические: первые интегралы и потенциал</h3>
+  <p>Метрика не зависит от \(t\) и \(\varphi\), им соответствуют векторы Киллинга, а вдоль геодезической сохраняются \(u\cdot\partial_t\) и \(u\cdot\partial_\varphi\). Движение плоское, берём \(\theta=\pi/2\):</p>
+  \[ E=f\,\dot t,\qquad L=r^2\dot\varphi. \]
+  <p>Нормировка \(g_{\mu\nu}u^\mu u^\nu=-\mu^2\) (\(\mu=1\) для массивной частицы, \(\mu=0\) для света):</p>
+  \[ -\frac{E^2}{f}+\frac{\dot r^2}{f}+\frac{L^2}{r^2}=-\mu^2\ \Longrightarrow\ \boxed{\dot r^2=E^2-f\Big(\mu^2+\frac{L^2}{r^2}\Big)\equiv E^2-V^2(r).} \]
+  <p>Масса частицы сократилась: \(E\) и \(L\) здесь уже на единицу массы, в этом и состоит принцип эквивалентности. Дифференцируем по \(\tau\):</p>
+  \[ \ddot r=-\frac{M\mu^2}{r^2}+\frac{L^2}{r^3}-\frac{3ML^2}{r^4}. \]
+  <p>Первые два члена совпадают с ньютоновскими: притяжение и центробежный барьер. Третий есть только в ОТО, он доминирует при малых \(r\) и не даёт барьеру удержать частицу. Поэтому в ОТО существует захват при ненулевом \(L\).</p>
+  <p>С подстановкой \(u=1/r\), \(\dot r=-L\,u'\) получается уравнение Бине:</p>
+  \[ u''+u=\frac{M\mu^2}{L^2}+3Mu^2. \]</article>
+
+  <article class="box" id="box4"><h3><span class="boxn">Блок 4</span> Круговые орбиты, ISCO, фотонная сфера, прецессия</h3>
+  <p>Круговая орбита: \(\dot r=0,\ \ddot r=0\). Для \(\mu=1\) из \(\ddot r=0\) и формулы для \(\dot r^2\):</p>
+  \[ L^2=\frac{Mr^2}{r-3M},\qquad E^2=\frac{(r-2M)^2}{r(r-3M)},\qquad \Omega\equiv\frac{d\varphi}{dt}=\frac{L f}{r^2E}=\sqrt{\frac{M}{r^3}}. \]
+  <p>Закон Кеплера сохраняется точно, но в координатном времени. Орбиты существуют только при \(r>3M\). Минимум \(V^2\) сливается с максимумом при условии \((V^2)''=0\), что даёт \(r=6M\):</p>
+  \[ r_{\rm ISCO}=6M,\quad E=\sqrt{8/9}=0.9428,\quad L=\sqrt{12}\,M,\quad \eta=1-E=5.72\,\%. \]
+  <p>Частота малых радиальных колебаний \(\kappa=\Omega\sqrt{1-6M/r}\) обращается на ISCO в ноль: при меньшем радиусе возвращающей силы нет. При \(E=1\) орбита граничная: \(r=4M,\ L=4M\), частица с большого расстояния с этим \(L\) закручивается и не возвращается.</p>
+  <p>Для света \(\mu=0\), \(V^2=fL^2/r^2\) с максимумом на \(r=3M\):</p>
+  \[ r_{\rm ph}=3M,\qquad b_c=\frac{L}{E}\Big|_{\rm крит}=\frac{r}{\sqrt f}\Big|_{3M}=3\sqrt3\,M\approx5.196M. \]
+  <p>Малое возмущение \(u=u_0+\delta u\) из уравнения Бине: \(\delta u''=(6Mu_0-1)\delta u=\delta u\) при \(u_0=1/3M\). Сфера неустойчива с показателем 1 на радиан, это проверяется численно.</p>
+  <p><strong>Прецессия.</strong> Для эллипса \(u=(1+e\cos\chi)/p\) точный ответ задаётся эллиптическим интегралом</p>
+  \[ \Delta\varphi=4\sqrt{\frac{p}{p-6M+2eM}}\;K\!\Big(k^2=\frac{4eM}{p-6M+2eM}\Big)-2\pi\ \approx\ \frac{6\pi M}{p}. \]
+  <p class="chk">Проверка: у Меркурия \(p=a(1-e^2)=5.55\cdot10^{10}\) м и \(M_\odot=1477\) м дают \(5.02\cdot10^{-7}\) рад за оборот, то есть 42.98″ за век.</p></article>
+
+  <article class="box" id="box5"><h3><span class="boxn">Блок 5</span> Радиальное падение: точное решение</h3>
+  <p>При \(L=0\) и старте из покоя на \(r_0\): \(E^2=f(r_0)\) и \(\dot r^2=2M/r-2M/r_0\). Подстановка циклоиды \(r=\tfrac{r_0}{2}(1+\cos\eta)\) превращает правую часть в \(\tfrac{2M}{r_0}\tan^2\tfrac\eta2\), откуда</p>
+  \[ d\tau=\frac{r_0}{2}\sqrt{\frac{r_0}{2M}}(1+\cos\eta)\,d\eta,\qquad \tau(\eta)=\frac{r_0}{2}\sqrt{\frac{r_0}{2M}}\,(\eta+\sin\eta). \]
+  <p>Полное время до \(r=0\) (\(\eta=\pi\)) равно \(\tfrac\pi2 r_0\sqrt{r_0/2M}\) — как в теории Ньютона. Координатное время из \(dt/d\tau=E/f\) интегрируется в элементарных функциях (MTW 31.10):</p>
+  \[ t=2M\ln\left|\frac{\sqrt{\tfrac{r_0}{2M}-1}+\tan\tfrac\eta2}{\sqrt{\tfrac{r_0}{2M}-1}-\tan\tfrac\eta2}\right|+2M\sqrt{\tfrac{r_0}{2M}-1}\Big[\eta+\tfrac{r_0}{4M}(\eta+\sin\eta)\Big]. \]
+  <p>Логарифм расходится на горизонте: \(t\approx-2M\ln(r/2M-1)\), значит \(r-2M\propto e^{-t/2M}\). Для удалённого наблюдателя падающий никогда не пересекает горизонт.</p>
+  <p>Под горизонтом \(r\) становится времениподобной координатой. Самый долгий путь до \(r=0\) соответствует \(E=0\): \(\dot r^2=2M/r-1\), и подстановка \(r=M(1+\cos\eta)\) даёт \(\tau=M(\eta+\sin\eta)\), откуда</p>
+  \[ \tau_{\max}=\pi M,\quad\text{а при падении из бесконечности } (E=1):\ \ \tau=\frac{2}{3}\frac{(2M)^{3/2}}{\sqrt{2M}}=\frac43M. \]
+  <p>Включение двигателей под горизонтом сокращает, а не продлевает путь: геодезическая максимизирует собственное время.</p>
+  <p class="chk">Проверка: для \(M_\odot\) \(\tau_{\max}=15.5\) мкс, для Sgr A* 67 с, для M87* 28 часов.</p></article>
+
+  <article class="box" id="box6"><h3><span class="boxn">Блок 6</span> Как пройти горизонт: координаты Эддингтона–Финкельштейна и Крускала</h3>
+  <p>Черепашья координата снимает особенность для света:</p>
+  \[ r_*=\int\frac{dr}{f}=r+2M\ln\Big|\frac{r}{2M}-1\Big|,\qquad v=t+r_*. \]
+  <p>В новых координатах метрика регулярна на \(r=2M\), определитель равен \(-r^4\sin^2\theta\):</p>
+  \[ ds^2=-f\,dv^2+2\,dv\,dr+r^2d\Omega^2. \]
+  <p>Радиальный свет: \(dv=0\) (входящий) или \(dr/dv=f/2\) (выходящий). При \(r\lt2M\) уже и «выходящий» луч идёт к меньшему \(r\). Для графика конусов берём \(T=v-r\), тогда входящий имеет \(dr/dT=-1\), а выходящий</p>
+  \[ \frac{dr}{dT}=\frac{f}{2-f}=\frac{r-2M}{r+2M}. \]
+  <p>Координаты Крускала продолжают это на все области:</p>
+  \[ V=e^{v/4M},\quad U=-\Big(\frac{r}{2M}-1\Big)e^{r/2M}e^{-v/4M},\quad UV=-\Big(\frac{r}{2M}-1\Big)e^{r/2M}, \]
+  \[ ds^2=-\frac{32M^3}{r}e^{-r/2M}\,dU\,dV+r^2d\Omega^2. \]
+  <p>Метрика конформна \(dU\,dV\), свет идёт под 45°. Горизонт: \(U=0\). Сингулярность: \(UV=1\). Компактификация \(\tilde U=\arctan U,\ \tilde V=\arctan V\) превращает её в прямую \(\tilde U+\tilde V=\pi/2\) и даёт диаграмму Пенроуза. Но \(V=e^{v/4M}\) растёт так быстро, что мировая линия с \(r_0=8M\) прижимается к углу. Поэтому на графике взято более мягкое сжатие \(\tilde U=\arctan(\operatorname{arsinh}U/2)\): любая монотонная функция одного \(U\) или \(V\) сохраняет 45° у света, а сингулярность становится кривой, оставаясь пространственноподобной.</p></article>
+
+  <article class="box" id="box7"><h3><span class="boxn">Блок 7</span> Приливы: девиация геодезических</h3>
+  <p>В ортонормированном базисе падающего наблюдателя компоненты Римана (они инвариантны относительно радиального буста):</p>
+  \[ R_{\hat\tau\hat r\hat\tau\hat r}=-\frac{2M}{r^3},\qquad R_{\hat\tau\hat\theta\hat\tau\hat\theta}=R_{\hat\tau\hat\varphi\hat\tau\hat\varphi}=\frac{M}{r^3}. \]
+  <p>Уравнение \(\ddot\xi^{\hat i}=-R^{\hat i}{}_{\hat\tau\hat j\hat\tau}\xi^{\hat j}\) даёт растяжение вдоль радиуса и сжатие поперёк:</p>
+  \[ \ddot\xi_r=+\frac{2M}{r^3}\xi_r,\qquad \ddot\xi_\perp=-\frac{M}{r^3}\xi_\perp. \]
+  <p>След равен нулю, потому что \(R_{\mu\nu}=0\): начальный объём пылинок сохраняется. В единицах СИ для тела длиной \(h\):</p>
+  \[ \Delta a=\frac{2GMh}{r^3},\qquad \Delta a\big|_{r_s}=\frac{c^6h}{4G^2M^2}. \]
+  <p>Условие \(\Delta a|_{r_s}=a_*\) задаёт массу, ниже которой тело разрывает ещё снаружи:</p>
+  \[ M_*=\frac{c^3}{2G}\sqrt{\frac{h}{a_*}}\approx4.6\cdot10^{3}M_\odot\quad(h=2\text{ м},\ a_*=100g). \]
+  <p class="chk">Проверка: для \(M_\odot\) на горизонте \(2\cdot10^{10}\) м/с², для Sgr A* \(10^{-3}\) м/с², то есть \(10^{-4}g\): на горизонте сверхмассивной дыры прилив не ощутить.</p>
+  <p>Заметьте: уравнение для \(\xi/\xi_0\) после обезразмеривания не содержит \(M\). Пылевое облако растягивается в одно и то же число раз при данном \(r/M\). От массы зависит только сила, которая нужна, чтобы этому сопротивляться.</p></article>
+
+  <article class="box" id="box8"><h3><span class="boxn">Блок 8</span> Отклонение света и построение изображения</h3>
+  <p>Уравнение луча \(u''+u=3Mu^2\) с малым параметром \(M/b\). Нулевое приближение: \(u_0=\sin\varphi/b\). Следующий порядок получаем из \(w''+w=\tfrac{3M}{2b^2}(1-\cos2\varphi)\):</p>
+  \[ u=\frac{\sin\varphi}{b}+\frac{3M}{2b^2}\Big(1+\tfrac13\cos2\varphi\Big). \]
+  <p>На бесконечности \(u=0\) при \(\varphi=-\delta\): \(\delta=2M/b\), полный угол вдвое больше. С учётом следующего порядка:</p>
+  \[ \alpha=\frac{4M}{b}+\frac{15\pi}{4}\frac{M^2}{b^2}+\dots \]
+  <p>Точное решение (Дарвин, 1959). Из первого интеграла \(u'^2=1/b^2-u^2+2Mu^3\):</p>
+  \[ \alpha+\pi=2\int_0^{1/P}\frac{du}{\sqrt{1/b^2-u^2+2Mu^3}}=4\sqrt{\frac PQ}\big[K(k)-F(\zeta,k)\big], \]
+  \[ Q=\sqrt{(P-2M)(P+6M)},\quad k^2=\frac{Q-P+6M}{2Q},\quad \sin^2\zeta=\frac{Q-P+2M}{Q-P+6M}, \]
+  <p>где \(P\) — перицентр, больший корень \(P^3-b^2P+2Mb^2=0\). При \(b\to b_c\) угол логарифмически расходится:</p>
+  \[ \alpha\approx-\ln\Big(\frac{b}{b_c}-1\Big)+\ln\big[216(7-4\sqrt3)\big]-\pi. \]
+  <p>Каждый лишний оборот вокруг сферы требует \(b-b_c\) в \(e^{2\pi}\approx535\) раз меньше, поэтому вторичные кольца резко тоньше первичных.</p>
+  <p><strong>Кольцо Эйнштейна.</strong> Источник за линзой: \(\theta D_S=\alpha D_{LS}\), где \(b=\theta D_L\). Подставив \(\alpha=4M/b\):</p>
+  \[ \theta_E=\sqrt{\frac{4M\,D_{LS}}{D_LD_S}}\ \xrightarrow{D_S\to\infty}\ \sqrt{\frac{4M}{D_L}}. \]
+  <p><strong>Камера.</strong> Статичный наблюдатель на \(r_o\) видит луч под углом \(\psi\) к направлению на дыру. В локальном базисе</p>
+  \[ \sin\psi=\frac{b\sqrt{f(r_o)}}{r_o},\qquad u'(0)=u_o\sqrt{f(r_o)}\,\cot\psi. \]
+  <p>Траектория зависит только от \(\psi\), поэтому \(u(\varphi)\) считается один раз на таблицу. Для пикселя с азимутом \(\chi\) задаётся только плоскость луча. Диск \(\hat n\cdot\vec x=0\) она пересекает при \(\varphi_k=\varphi_0+k\pi\), откуда радиус точки \(r_k=1/u(\varphi_k)\).</p>
+  <p><strong>Яркость.</strong> Инвариант Лиувилля \(I_\nu/\nu^3\) даёт \(I_{\rm obs}=g^4I_{\rm em}\) для полного потока, где</p>
+  \[ g=\frac{\nu_{\rm obs}}{\nu_{\rm em}}=\frac{1}{\sqrt{f(r_o)}\;u^t\,(1-\Omega\,\ell_z)},\qquad u^t=\frac{1}{\sqrt{1-3M/r}}, \]
+  <p>а \(\ell_z=L_z/E\) фотона берётся из геометрии плоскости луча. Температура на экране \(T_{\rm obs}=gT_{\rm em}\).</p>
+  <p class="chk">Проверка: у края Солнца \(4GM_\odot/(R_\odot c^2)=1.75''\), как в затмении 1919 года.</p></article>
+
+  <article class="box" id="box9"><h3><span class="boxn">Блок 9</span> Сечение захвата</h3>
+  <p>Частица с бесконечности захватывается, если её \(E^2\) выше максимума \(V^2(r)\). Критическая ситуация: нестабильная круговая орбита (блок 4) с радиусом \(3M\lt r\le4M\) при \(E\ge1\). С \(E=\gamma\), \(L=b\gamma v_\infty\):</p>
+  \[ \gamma^2=\frac{(r-2M)^2}{r(r-3M)},\qquad b_c=\frac{L}{\sqrt{E^2-1}}=\frac{r\sqrt{M}}{\sqrt{r-3M}\,\sqrt{\gamma^2-1}},\qquad \sigma=\pi b_c^2. \]
+  <p>Пределы:</p>
+  \[ v_\infty\to1:\ \ \sigma=27\pi M^2,\qquad v_\infty\ll1:\ \ r\to4M,\ L\to4M,\ \ \sigma\to\frac{16\pi M^2}{v_\infty^2}. \]
+  <p>Сравните с ньютоновской гравитационной фокусировкой на шар радиуса \(r_s\): \(\sigma_N=\pi r_s^2(1+2M/(r_sv^2))\to4\pi M^2/v^2\). ОТО даёт в 4 раза больше.</p>
+  <p class="chk">Проверка: при \(v_\infty=0.1c\) по формуле \(b_c=40.20M\), против \(4M/v=40M\). Обстрел выше это воспроизводит статистически.</p></article>
+
+  <article class="box" id="box10"><h3><span class="boxn">Блок 10</span> Спин и заряд: метрика Керра–Ньюмана</h3>
+  <p>В координатах Бойера–Линдквиста, с \(\Sigma=r^2+a^2\cos^2\theta\), \(\Delta=r^2-2Mr+a^2+Q^2\):</p>
+  \[ ds^2=-\frac{\Delta}{\Sigma}\big(dt-a\sin^2\theta\,d\varphi\big)^2+\frac{\sin^2\theta}{\Sigma}\big[(r^2+a^2)d\varphi-a\,dt\big]^2+\frac{\Sigma}{\Delta}dr^2+\Sigma\,d\theta^2. \]
+  <p>Горизонты: \(\Delta=0\), \(r_\pm=M\pm\sqrt{M^2-a^2-Q^2}\). Эргоповерхность на экваторе: \(r_E=M+\sqrt{M^2-Q^2}\), там \(g_{tt}=0\). Угловая скорость горизонта \(\Omega_H=a/(r_+^2+a^2)\).</p>
+  <p>Уравнения разделяются (Картер). На экваторе для частицы заряда \(e\) на единицу массы:</p>
+  \[ r^4\dot r^2=R(r)=P^2-\Delta\big[\mu^2r^2+(L-aE)^2\big],\qquad P=E(r^2+a^2)-aL-eQr, \]
+  \[ r^2\dot\varphi=(L-aE)+\frac{aP}{\Delta},\qquad r^2\dot t=a(L-aE)+\frac{(r^2+a^2)P}{\Delta}. \]
+  <p>Точка \(\dot r=0\) и условие на круговую орбиту \(g_{tt}'+2\Omega g_{t\varphi}'+\Omega^2g_{\varphi\varphi}'=0\) дают</p>
+  \[ \Omega_\pm=\pm\frac{\sqrt{Mr-Q^2}}{r^2\pm a\sqrt{Mr-Q^2}}. \]
+  <p>Отсюда \(u^t\), \(E\), \(L\) круговой орбиты. ISCO ищется как минимум \(E(r)\). При \(Q=0\) есть формула Бардина–Пресса–Теукольского:</p>
+  \[ r_{\rm ISCO}=M\big[3+Z_2\mp\sqrt{(3-Z_1)(3+Z_1+2Z_2)}\big], \]
+  \[ Z_1=1+\sqrt[3]{1-a_*^2}\big[\sqrt[3]{1+a_*}+\sqrt[3]{1-a_*}\big],\quad Z_2=\sqrt{3a_*^2+Z_1^2}. \]
+  <p>Фотонные орбиты: \(r^2-3Mr+2Q^2\pm2a\sqrt{Mr-Q^2}=0\). При \(Q=0\): \(r_{\rm ph}=2M[1+\cos(\tfrac23\arccos(\mp a_*))]\).</p>
+  <p><strong>Тень.</strong> Для света вводим \(\xi=L/E\), \(\eta=\mathcal C/E^2\). Граница тени — неустойчивые сферические орбиты \(R=R'=0\). Из \(P=r^2+a^2-a\xi\) и \(K=\eta+(\xi-a)^2\):</p>
+  \[ P=\frac{2r\Delta}{r-M},\qquad K=\frac{4r^2\Delta}{(r-M)^2},\qquad \xi=\frac{r^2+a^2-P}{a},\qquad \eta=K-(\xi-a)^2. \]
+  <p>На небе наблюдателя под углом \(\theta_o\): \(\alpha=-\xi/\sin\theta_o\), \(\beta^2=\eta+a^2\cos^2\theta_o-\xi^2\cot^2\theta_o\).</p>
+  <p><strong>Второе начало.</strong> Первое начало для Керра \(\delta M=\tfrac{\kappa}{8\pi}\delta A+\Omega_H\delta J\) вместе с условием \(P\ge0\) на горизонте даёт \(\delta M-\Omega_H\delta J=E-\Omega_HL\ge0\). Значит, \(\delta A\ge0\) для любой поглощённой частицы, что проверено перебором и видно в блоке «Обстрел».</p>
+  <p class="chk">Проверка: \(a=M\): \(r_{\rm ISCO}=M\), ретроградная \(9M\), \(b_+=2M\), \(b_-=7M\), \(\eta=42\,\%\). При \(a=0.998M\) КПД 32 % (Торн, 1974).</p></article>
+
+  <article class="box" id="box11"><h3><span class="boxn">Блок 11</span> Температура Хокинга и испарение</h3>
+  <p>Около горизонта \(r=2M+\rho^2/8M\), и метрика после поворота \(t=-i t_E\) имеет вид</p>
+  \[ ds^2\approx\rho^2\,(\kappa\,dt_E)^2+d\rho^2+r_s^2d\Omega^2,\qquad \kappa=\frac{1}{4M}. \]
+  <p>Это плоскость в полярных координатах. Она без конической особенности только при периоде \(t_E\) равном \(2\pi/\kappa\). Период по евклидову времени — это обратная температура:</p>
+  \[ T_H=\frac{\hbar\kappa}{2\pi k_Bc}=\frac{\hbar c^3}{8\pi GMk_B}=6.17\cdot10^{-8}\Big(\frac{M_\odot}{M}\Big)\ \text{К}. \]
+  <p>Энтропия из \(dM=T\,dS\): \(S=k_BA/(4l_P^2)\). Мощность по закону Стефана–Больцмана с \(A=16\pi G^2M^2/c^4\):</p>
+  \[ P=\sigma AT_H^4=\frac{\hbar c^6}{15360\pi G^2M^2},\qquad t_{\rm ev}=\int\frac{c^2\,dM}{P}=\frac{5120\pi G^2M^3}{\hbar c^4}. \]
+  <p>Это оценка: только фотоны, без серого фактора. С учётом гравитонов, нейтрино и остальных частиц Стандартной модели время короче: примерно вдвое у тяжёлых дыр и в несколько десятков раз у лёгких.</p>
+  <p class="chk">Проверка: \(t_{\rm ev}(M_\odot)=2.1\cdot10^{67}\) лет, \(S(M_\odot)=1.05\cdot10^{77}k_B\). Дыра тяжелее \(\sim4.5\cdot10^{22}\) кг холоднее реликтового фона и сейчас не испаряется, а растёт.</p></article>
+
+  <article class="box" id="box12"><h3><span class="boxn">Блок 12</span> Диск, Эддингтон, звон горизонта</h3>
+  <p><strong>Предел Эддингтона.</strong> Сила давления излучения на электрон \(\sigma_TL/(4\pi r^2c)\) равна притяжению протона \(GMm_p/r^2\):</p>
+  \[ L_{\rm Edd}=\frac{4\pi GMm_pc}{\sigma_T}=1.26\cdot10^{31}\Big(\frac{M}{M_\odot}\Big)\ \text{Вт}. \]
+  <p><strong>Тонкий диск (Пейдж, Торн, 1974).</strong> Законы сохранения массы, углового момента и энергии дают поток с поверхности:</p>
+  \[ F(r)=-\frac{\dot M}{4\pi r}\,\frac{\Omega'}{(E-\Omega L)^2}\int_{r_{\rm ms}}^{r}(E-\Omega L)\,L'\,dr,\qquad \sigma T^4=F\,\frac{c^2}{r_g^2}. \]
+  <p>При \(a=Q=0\) квадратура сводится к формуле Люмине (1979). Код считает общий интеграл численно и сверяет его с формулой. Он также проверяет баланс: \(\int4\pi rE\,F\,dr=1-E_{\rm ISCO}\).</p>
+  <p>Температура при фиксированной доле Эддингтона: \(T\propto M^{-1/4}\). Поэтому диски звёздных дыр светят в рентгене, а квазаров — в ультрафиолете.</p>
+  <p><strong>Звон.</strong> Основная мода \(\ell=m=2\), подгонка Берти к расчёту возмущений:</p>
+  \[ f=\frac{c^3}{2\pi GM}\big[1.5251-1.1568(1-a_*)^{0.1292}\big]. \]
+  <p class="chk">Проверка: GW150914, \(M=62M_\odot\cdot(1+z)\) при \(1+z=1.09\), \(a_*=0.67\). Выходит около 250 Гц, как и наблюдалось.</p></article>
+
+  <article class="box" id="boxFrames"><h3><span class="boxn">Блок 13</span> Системы отсчёта</h3>
+  <p><strong>Наблюдатель</strong> — это мировая линия с ортонормированным базисом, и всё измеряемое — проекции на него. Для фотона с импульсом \(k\): \(\nu=-k\cdot e_{\hat t}\).</p>
+  <p><strong>Неподвижный</strong>, \(r=\text{const}\): \(e_{\hat t}=f^{-1/2}\partial_t\), \(e_{\hat r}=f^{1/2}\partial_r\). Часы: \(d\tau/dt=\sqrt f\). Необходимое ускорение:</p>
+  \[ a=\frac{M}{r^2\sqrt{1-2M/r}}\ \longrightarrow\ \infty\ \ (r\to2M). \]
+  <p>Поэтому неподвижных под горизонтом не бывает. Луч с прицельным параметром \(b\) виден под углом \(\sin\psi=b\sqrt f/r\) (блок 8).</p>
+  <p><strong>Круговая орбита.</strong> Из блока 4: \(u^t=1/\sqrt{1-3M/r}\), скорость относительно неподвижного \(\beta=\sqrt{M/(r-2M)}\). Направление на источник пересчитывается бустом:</p>
+  \[ \cos\theta=\frac{\cos\theta'-\beta}{1-\beta\cos\theta'},\qquad \frac{\nu'}{\nu_\infty}=\frac{\gamma(1+\vec\beta\cdot\hat n)}{\sqrt f}. \]
+  <p><strong>Падающий, Пенлеве–Гулльстранд.</strong> Замена \(T=t+2\sqrt{2Mr}+2M\ln\left|\dfrac{\sqrt{r/2M}-1}{\sqrt{r/2M}+1}\right|\) превращает метрику в</p>
+  \[ ds^2=-dT^2+\big(dr+v\,dT\big)^2+r^2d\Omega^2,\qquad v=\sqrt{\frac{2M}{r}}. \]
+  <p>Сечение \(T=\text{const}\) плоское, а частица с \(E=1\) движется так: \(dr/dT=-v\), и \(T=\tau\). Отсюда и образ реки: свет распространяется со скоростью \(1\) относительно потока, \(dr/dT=\pm1-v\). При \(r=2M\) выходящий луч стоит. Базис падающего: \(e_{\hat\tau}=\partial_T-v\partial_r\), \(e_{\hat r}=\partial_r\).</p>
+  <p><strong>Камера падающего.</strong> Для фотона единичной частоты в её базисе, идущего под углом \(\psi\) от направления на дыру, \(\hat k_r=\cos\psi\), получаем</p>
+  \[ E=1-v\cos\psi,\quad L=-r\sin\psi,\quad \dot r=\cos\psi-v,\quad \dot\varphi=-\frac{\sin\psi}{r}. \]
+  <p>Отсюда начальные данные для уравнения Бине:</p>
+  \[ b=\frac{r\sin\psi}{|1-v\cos\psi|},\qquad u'(0)=u\,\frac{\cos\psi-v}{\sin\psi}. \]
+  <p>Легко проверить, что \(u'^2+u^2f=1/b^2\). Формулы регулярны и под горизонтом, где неподвижной камеры нет. Там лучи с \(E\lt0\) пришли бы из другой области вечного решения. У дыры, родившейся из звезды, этой области нет, поэтому код считает их чёрными. Частота: \(\nu/E=1/(1-v\cos\psi)\).</p>
+  <p><strong>Переход горизонта и аберрация.</strong> Снаружи камеру падающего можно получить и другим путём: взять неподвижную и применить буст со скоростью \(v\). Обе дороги дают один угол тени, и это одна из проверок ниже. При \(r\to2M\): неподвижный видит тень \(\psi\to180^\circ\), падающий — \(\approx42^\circ\).</p>
+  <p><strong>Свет снаружи для падающего.</strong> Сигнал от далёкого наблюдателя идёт по \(v=\text{const}\), поэтому \(t_{\rm изл}=v(\tau)-r_*(r_{\rm далеко})\), и</p>
+  \[ \frac{\nu_{\rm пад}}{\nu_\infty}=\frac{dv}{d\tau}=\frac{E+\dot r}{f}=\frac{1-\sqrt{2M/r}}{1-2M/r}=\frac{1}{1+\sqrt{2M/r}}. \]
+  <p>На горизонте это \(1/2\), а не бесконечность. Поскольку \(v\) в сингулярности конечно, падающий видит лишь конечный отрезок внешней истории. Иначе обстоит дело с неподвижным, который завис у горизонта: у него \(\nu/\nu_\infty=1/\sqrt f\) и большая синяя вспышка.</p>
+  <p class="chk">Проверка: на круговой орбите \(r=3M\) скорость равна \(c\), поэтому фотонная сфера — предел для массивного наблюдателя. На ISCO \(\beta=1/2\).</p></article>
+
+  <article class="box" id="boxHawk"><h3><span class="boxn">Блок 14</span> Излучение Хокинга</h3>
+  <p><strong>Волновое уравнение.</strong> Поле спина \(s\) с разделением \(\psi(r)e^{-i\omega t}Y_{\ell m}/r\) подчиняется уравнению:</p>
+  \[ \frac{d^2\psi}{dr_*^2}+\big(\omega^2-V_{s\ell}\big)\psi=0,\qquad V_{s\ell}=f\Big[\frac{\ell(\ell+1)}{r^2}+(1-s^2)\frac{2M}{r^3}\Big]. \]
+  <p>Для \(s=\tfrac12\) потенциал другой (Чандрасекар–Детвайлер): \(V=W^2+dW/dr_*\), \(W=\lambda\sqrt f/r\), \(\lambda=j+\tfrac12\).</p>
+  <p><strong>Прозрачность.</strong> Граничное условие на горизонте: только уходящая в него волна, \(\psi=e^{-i\omega r_*}(1+Ce^{pr_*})\), где \(V\propto e^{pr_*}\) (\(p=\tfrac12\), для спина \(\tfrac12\) \(p=\tfrac14\)) и \(C=V/(p^2-2i\omega p)\). Без этой поправки нейтрино на малых частотах давали сечение на 0.9 % выше предела, и её потребовала проверка. Интегрируем наружу (РК4), на большом \(r\) сшиваем с асимптотикой Ханкеля:</p>
+  \[ \psi\to A\,u^-+B\,u^+,\quad u^\pm=e^{\pm iy}\sum_k c_k\Big(\frac{\pm i}{2y}\Big)^k,\quad \Gamma_{s\ell}=\frac{1}{|A|^2}. \]
+  <p>Сохранение потока требует \(|A|^2-|B|^2=1\): это независимая проверка точности, и её отклонение порядка \(10^{-5}\).</p>
+  <p><strong>Пределы.</strong> При \(\omega\to0\) (Старобинский–Чурилов, Пейдж):</p>
+  \[ \Gamma_{s\ell}\simeq\Big[\frac{(\ell-s)!\,(\ell+s)!}{(2\ell)!\,(2\ell+1)!!}\Big]^2\,2\frac{\omega}{\kappa}\Big(\frac{A\kappa\omega}{2\pi}\Big)^{2\ell+1}. \]
+  <p>Для скаляра \(\Gamma_{00}=16M^2\omega^2\), так что сечение \(\sigma=\pi\Gamma/\omega^2\) равно площади горизонта \(16\pi M^2\). При \(\omega\to\infty\) получается геометрическая оптика: \(\sigma\to27\pi M^2\), как в блоке 9.</p>
+  <p><strong>Спектр и мощность.</strong> С учётом заселённости:</p>
+  \[ \frac{dN}{dt\,d\omega}=\frac{h_s}{2\pi}\sum_\ell(2\ell+1)\frac{\Gamma_{s\ell}(\omega)}{e^{8\pi M\omega}\mp1},\qquad P=\int\omega\,\frac{dN}{dt\,d\omega}\,d\omega, \]
+  <p>где \(h_s\) — число спиральностей. Минус для бозонов, плюс для фермионов.</p>
+  <p class="chk">Проверка: \(PM^2\) (\(\hbar=c=G=1\)) — скаляр \(7.44\cdot10^{-5}\), нейтрино на одно состояние \(4.09\cdot10^{-5}\), фотон \(3.37\cdot10^{-5}\), гравитон \(3.8\cdot10^{-6}\). Код воспроизводит таблицы Пейджа (1976) лучше 1.5 %. Оценка чёрным телом с площадью горизонта даёт \(2.07\cdot10^{-5}\), поэтому оценка времени жизни из блока 11 примерно вдвое завышена для тяжёлых дыр.</p>
+  <p><strong>Откуда температура.</strong> Луч, выходящий поздно, рядом с горизонтом подчиняется \(U=-e^{-\kappa u}\), \(\kappa=1/4M\) (блок 6). Вакуум падающего наблюдателя содержит только \(e^{-i\Omega U}\) при \(\Omega\gt0\). Разложим по частотам \(u\):</p>
+  \[ \alpha_{\omega\Omega},\ \beta_{\omega\Omega}\ \propto\ \int_0^\infty\frac{dx}{x}\,x^{\pm i\omega/\kappa}\,e^{i\Omega x}=\Gamma\Big(\pm\frac{i\omega}{\kappa}\Big)\,(-i\Omega)^{\mp i\omega/\kappa}. \]
+  <p>Модули гамма-функции одинаковы и сокращаются, остаётся фаза \((-i)^{\mp i\nu}=e^{\mp\pi\nu/2}\):</p>
+  \[ \Big|\frac{\beta}{\alpha}\Big|^2=e^{-2\pi\omega/\kappa}=e^{-\omega/T},\qquad T=\frac{\kappa}{2\pi}=\frac{1}{8\pi M}. \]
+  <p>С \(|\alpha|^2-|\beta|^2=1\) (бозоны) получается планковская заселённость \(|\beta|^2=1/(e^{\omega/T}-1)\). Код считает этот интеграл численно с регуляризацией \(x^{\eta}e^{-\varepsilon x}\), для которой точный ответ \(\exp[-2\nu(\pi-2\arctan(\varepsilon/\Omega))]\).</p>
+  <p><strong>Локальная температура.</strong> В статическом поле \(T\sqrt{-g_{tt}}=\text{const}\) (Толман), значит, \(T_{\rm лок}=T_H/\sqrt f\). Ускоренный наблюдатель в вакууме видит \(T_U=a/2\pi\) (Унру). Подставив \(a\) из блока 13 у горизонта:</p>
+  \[ T_U=\frac{M}{2\pi r^2\sqrt f}\ \xrightarrow{r\to2M}\ \frac{1}{8\pi M\sqrt f}=T_{\rm лок}. \]
+  <p>Вблизи горизонта жар неподвижного — это его собственное ускорение. На больших \(r\) они различаются: \(T_U\to0\), а \(T_{\rm лок}\to T_H\).</p>
+  <p><strong>Оговорки.</strong> Расчёт полуклассический, метрика считается фиксированной. Обратное действие и последние стадии, когда \(M\sim m_P\), не описаны. Самого́ излучения пока никто не наблюдал.</p></article>
+
+  <article class="box" id="boxHolo"><h3><span class="boxn">Блок 15</span> Голография: площадь, RT, сети, Пейдж</h3>
+  <p><strong>Почему не объём.</strong> Здесь \(G=\hbar=c=k_B=1\), \(l_P=1\). Бит в шаре радиуса \(R\) требует кванта с длиной волны не больше \(\sim R\), то есть энергии \(\varepsilon\sim1/R\). При \(n\) битах радиус Шварцшильда равен \(r_s=2n\varepsilon=2n/R\). Условие \(r_s\lt R\) даёт</p>
+  \[ n\lt n_{\max}=\frac{R^2}{2}\ll\frac43\pi R^3. \]
+  <p>Это оценка по порядку величины, но степень \(R^2\) в ней не зависит от выбора коэффициентов. Точный закон для горизонта: \(S=A/4=\pi R^2\) нат, или \(\pi R^2/\ln2\approx4.5R^2\) бит.</p>
+  <p><strong>Цена бита.</strong> Из \(S=A/4\) один бит (\(\delta S=\ln2\)) требует \(\delta A=4\ln2\,l_P^2\). С \(N\) битами масса равна \(M=\sqrt{N\ln2/4\pi}\,m_P\).</p>
+  <p><strong>Предел Бекенштейна.</strong> Для системы с энергией \(E\) в радиусе \(R\): \(S\le2\pi k_BER/(\hbar c)\). Дыра Шварцшильда его насыщает:</p>
+  \[ \frac{2\pi(Mc^2)(2GM/c^2)}{\hbar c}=\frac{4\pi GM^2}{\hbar c}=\frac{A}{4l_P^2}. \]
+  <p>В космологии с сильной гравитацией этот предел прямо не применяется, поэтому для Вселенной его в таблице нет.</p>
+  <p><strong>Излучение.</strong> Шар фотонного газа: \(E=\tfrac{\pi^2}{15}T^4\cdot\tfrac43\pi R^3\), \(S=\tfrac43E/T\). На пороге коллапса \(E=R/2\):</p>
+  \[ T^4=\frac{45}{8\pi^3R^2},\qquad S=\frac23\Big(\frac{8\pi^3}{45}\Big)^{1/4}R^{3/2}\approx1.02\,R^{3/2}. \]
+  <p><strong>Рю–Такаянаги.</strong> Гипотеза: \(S_A=\mathrm{Length}(\gamma_A)/4G\), где \(\gamma_A\) — кратчайшая кривая в объёме с теми же концами, что у \(A\), и гомологичная \(A\). Центральный заряд CFT задан формулой Брауна–Энно: \(c=3L_{\rm AdS}/2G\), поэтому \(S/c=\mathrm{Length}/6\).</p>
+  <p>Срез вакуума: \(ds^2=d\rho^2+\sinh^2\!\rho\,d\varphi^2\), геодезическая \(\tanh\rho\cos\varphi=\cos(\ell/2)\). Обрезание на \(r=\sinh\rho=1/\varepsilon\) даёт длину</p>
+  \[ \mathrm{Length}=2\ln\Big(\frac{2}{\varepsilon}\sin\frac\ell2\Big)\ \Longrightarrow\ S_A=\frac c3\ln\Big(\frac{2}{\varepsilon}\sin\frac\ell2\Big). \]
+  <p>Это совпадает с формулой Калабрезе–Карди, полученной в CFT без всякой гравитации. Именно это совпадение и составляет содержание проверки.</p>
+  <p><strong>Дыра BTZ.</strong> \(ds^2=-(r^2-r_+^2)dt^2+\dfrac{dr^2}{r^2-r_+^2}+r^2d\varphi^2\). При \(r=r_+\cosh\rho\) срез принимает вид \(d\rho^2+r_+^2\cosh^2\!\rho\,d\varphi^2\), геодезическая: \(\tanh\rho=\cosh(r_+\varphi)/\cosh(r_+\ell/2)\). Отсюда</p>
+  \[ S_A^{\rm(1)}=\frac c3\ln\Big(\frac{2}{\varepsilon r_+}\sinh\frac{r_+\ell}{2}\Big),\qquad T=\frac{f'(r_+)}{4\pi}=\frac{r_+}{2\pi}. \]
+  <p>При большом \(\ell\) получаем \(S_A\to\frac{\pi c}{3}T\ell\): обычная тепловая энтропия. Второй кандидат — геодезическая дополнения плюс сам горизонт:</p>
+  \[ S_A^{\rm(2)}=S^{\rm(1)}(2\pi-\ell)+S_{\rm BH},\qquad S_A=\min\big(S_A^{\rm(1)},S_A^{\rm(2)}\big). \]
+  <p>На второй ветви \(S_A-S_{\bar A}=S_{\rm BH}\): неравенство Араки–Либа насыщается. Вся граница даёт \(S=2\pi r_+/4G=\pi cr_+/3\), что равно формуле Карди \(\frac{\pi c}{3}TL\) при \(L=2\pi\). Так энтропия дыры становится обычной тепловой энтропией теории на границе.</p>
+  <p>На рисунке применён конформный радиус \(R=\tanh(\rho/2)\) для вакуума и \(R=\exp[(\mathrm{gd}\,\rho-\pi/2)/r_+]\) для BTZ, где \(\mathrm{gd}\) — функция Гудермана. Поэтому углы верны, и кривые подходят к границе под прямым углом.</p>
+  <p><strong>Сеть.</strong> Для любой тензорной сети с размерностью связи \(\chi\) энтропия не больше \(|\text{разрез}|\ln\chi\). Для случайных и идеальных тензоров (Паставски и др., 2015; Хейден и др., 2016) в подходящих условиях она равна минимальному разрезу. По теореме Форда–Фалкерсона минимальный разрез равен максимальному потоку, его и считает код. Плитки \(\{5,4\}\) равны по гиперболической площади, и путь по ним растёт как логарифм размера интервала.</p>
+  <p><strong>Кривая Пейджа.</strong> Из \(\dot M=-1/(15360\pi M^2)\) следует \(M=M_0(1-x)^{1/3}\), \(x=t/t_{\rm ev}\), и \(S_{\rm BH}=S_0(1-x)^{2/3}\). Чёрное тело при температуре \(T\) уносит \(dS=\tfrac43\,dE/T\), а дыра теряет \(dS=dE/T\). Значит, \(S_{\rm изл}=\tfrac43(S_0-S_{\rm BH})\). Равенство двух кривых:</p>
+  \[ S_{\rm BH}=\frac47S_0,\qquad x_{\rm Page}=1-\Big(\frac47\Big)^{3/2}\approx0.568. \]
+  <p>К этому моменту \(M/M_0=(1-x)^{1/3}=(4/7)^{1/2}\approx0.756\): дыра ещё сохраняет три четверти массы. Серый фактор и другие частицы меняют коэффициент \(4/3\), поэтому число — оценка.</p>
+  <p class="chk">Проверка: совпадение длин кривых с формулами, переход BTZ на второй ветви, первое начало для BTZ, симметрия \(S(A)=S(\bar A)\), субаддитивность и сильная субаддитивность минимального разреза считаются в таблице проверок ниже.</p></article>
+
+  <article class="box" id="boxTm"><h3><span class="boxn">Блок 16</span> Замкнутые времениподобные кривые</h3>
+  <p><strong>Детектор.</strong> Для стационарной осесимметричной метрики кривая \(r,\ t=\text{const}\) вдоль \(\varphi\) имеет интервал \(ds^2=g_{\varphi\varphi}d\varphi^2\). При \(g_{\varphi\varphi}\lt0\) она времениподобна и замкнута. Границы светового конуса в плоскости \((\varphi,t)\):</p>
+  \[ g_{tt}\,dt^2+2g_{t\varphi}\,dt\,d\varphi+g_{\varphi\varphi}\,d\varphi^2=0,\qquad D^2=g_{t\varphi}^2-g_{tt}g_{\varphi\varphi}. \]
+  <p>Попутный луч задаётся вектором \((dt,d\varphi)=(g_{\varphi\varphi},\ -g_{t\varphi}-\mathrm{sign}(g_{t\varphi})D)\). Его \(dt\) меняет знак ровно там, где и \(g_{\varphi\varphi}\): так конус опрокидывается. За один оборот по этому лучу время меняется на</p>
+  \[ \Delta t=\frac{2\pi\,g_{\varphi\varphi}}{|g_{t\varphi}|+D}. \]
+  <p>Это достаточное условие, а не критерий: замкнутые кривые могут существовать и там, где круг по \(\varphi\) пространственноподобен. Детектор находит только такие круги.</p>
+  <p><strong>Керр.</strong> На экваторе \(g_{\varphi\varphi}=r^2+a^2+2Ma^2/r\). Это отрицательно только при \(r\lt0\), за кольцом \(r=0\). Граница — вещественный корень \(r^3+a^2r+2Ma^2=0\); при малом спине \(r\approx-(2Ma^2)^{1/3}\). При \(a\lt M\) зона лежит за горизонтом Коши, при \(a\gt M\) горизонтов нет и она доступна снаружи.</p>
+  <p><strong>Струна со спином</strong> (Дезер, Джекив, 'т Хоофт):</p>
+  \[ ds^2=-\big(dt+4GJ\,d\varphi\big)^2+dr^2+(1-4G\mu)^2r^2d\varphi^2, \quad g_{\varphi\varphi}\lt0\ \Leftrightarrow\ r\lt\frac{4GJ}{1-4G\mu}. \]
+  <p>На оси формула для \(\Delta t\) даёт \(-8\pi GJ\): это и есть сдвиг времени при обходе.</p>
+  <p><strong>Цилиндр ван Стокума.</strong> Внутри (\(r\le R\)): \(ds^2=-dt^2+2ar^2dt\,d\varphi+r^2(1-a^2r^2)d\varphi^2+e^{-a^2r^2}(dr^2+dz^2)\). Плотность \(8\pi\rho=4a^2e^{a^2r^2}\), откуда масса на длину \(\mu=\int\rho\sqrt{-g}\,dr\,d\varphi=a^2R^2/2\). Снаружи при \(aR\gt\tfrac12\), с \(\tan\beta=\sqrt{4a^2R^2-1}\), \(\theta=\tan\beta\ln(r/R)\):</p>
+  \[ g_{\varphi\varphi}=\frac{rR\sin(3\beta+\theta)}{2\sin2\beta\cos\beta},\quad g_{t\varphi}=\frac{r\sin(\beta+\theta)}{\sin2\beta},\quad g_{tt}=-\frac{r\sin(\beta-\theta)}{R\sin\beta}. \]
+  <p>Зона начинается при \(3\beta+\theta=\pi\), то есть \(r_c=R\exp[(\pi-3\beta)/\tan\beta]\). При \(aR\lt\tfrac12\) синусы заменяются на гиперболические и зоны нет. Порог \(aR=\tfrac12\):</p>
+  \[ \frac{G\mu}{c^2}=\frac18,\qquad \mu=\frac{c^2}{8G}\approx1.7\cdot10^{26}\ \text{кг/м}. \]
+  <p class="chk">Проверка: это масса Земли на 3.5 см длины. Внутреннее и внешнее решения совпадают на \(r=R\) вместе с производной, а определитель блока равен \(r^2\).</p>
+  <p><strong>Гёдель.</strong> \(ds^2=4a^2\big[-dt^2+d\chi^2+dz^2+(\sinh^2\!\chi-\sinh^4\!\chi)d\varphi^2+2\sqrt2\sinh^2\!\chi\,d\varphi\,dt\big]\), \(a^2=1/2\omega^2\), \(\omega^2=4\pi G\rho=-\Lambda\). Здесь \(g_{\varphi\varphi}\lt0\) при \(\sinh\chi\gt1\), что даёт собственный радиус</p>
+  \[ R_c=2a\ln(1+\sqrt2)=\frac{\sqrt2\ln(1+\sqrt2)}{\omega}\approx1.2465\,\frac{c}{\omega}. \]
+  <p><strong>Готт.</strong> В 2+1 измерениях вне частиц пространство плоское, и обход вокруг частицы — это поворот на \(\delta=8\pi G\mu\). В \(SL(2,\mathbb R)\): покоящаяся частица \(R(\delta)\), движущаяся \(B(\xi)R(\delta)B^{-1}(\xi)\). Для пары</p>
+  \[ \tfrac12\mathrm{Tr}\,g_1g_2=\cos\frac{\delta_1}{2}\cos\frac{\delta_2}{2}-\sin\frac{\delta_1}{2}\sin\frac{\delta_2}{2}\cosh\Xi, \]
+  <p>где \(\Xi\) — относительная быстрота. Значение в \((-1,1)\) означает времениподобный суммарный импульс, значение ниже \(-1\) — пространственноподобный. Для равных струн со скоростями \(\pm v\):</p>
+  \[ \tfrac12\mathrm{Tr}=1-2\sin^2\frac\delta2\cosh^2\xi\lt-1\ \Longleftrightarrow\ \gamma\,\sin(4\pi G\mu)\gt1. \]
+  <p>Это условие Готта (1991). При \(G\mu/c^2\sim10^{-7}\) нужно \(\gamma\sim10^6\). Кэрролл, Фархи и Гут показали, что такую пару нельзя получить из системы с времениподобным импульсом в открытой вселенной, а 'т Хоофт — что в замкнутой вселенная схлопнется раньше.</p>
+  <p><strong>Кротовая нора</strong> (Моррис, Торн, Юртсевер, 1988). Устья связаны так, что равным собственным временам соответствует проход сквозь нору. После полёта устья B со скоростью \(v\) длительностью \(T\) появляется сдвиг \(S=T(1-1/\gamma)\). Вход в B при \(t\) и выход из A при \(t-S\), затем путь обратно со скоростью света даёт прибытие при \(t-S+D\). Это раньше старта, если</p>
+  \[ S\gt\frac{D}{c}. \]
+  <p>Цена — горловина. Для норы Эллиса \(\rho=-b^2/[8\pi(l^2+b^2)^2]\), и</p>
+  \[ \int\rho\,dV=-\frac{b^2}{2}\int_{-\infty}^{\infty}\frac{dl}{l^2+b^2}=-\frac{\pi b}{2}\ \ \Rightarrow\ \ M=-\frac\pi2\frac{bc^2}{G}. \]
+  <p class="chk">Проверка: горловина 1 м требует \(-2.1\cdot10^{27}\) кг, это масса Юпитера со знаком минус.</p>
+  <p><strong>Варп</strong> (Эверетт, 1996). Прыжок туда: скорость \(v\gt c\) в системе \(S\). Обратный: скорость \(v\) в системе, движущейся со скоростью \(\beta\). По закону сложения его скорость в \(S\) равна \(u=(\beta-v)/(1-\beta v)\), и полный круг занимает</p>
+  \[ \frac{T}{D}=\frac1v-\frac1u\lt0\ \Longleftrightarrow\ \beta\gt\frac{2v}{1+v^2}. \]
+  <p>Энергия: оценка Пфеннинг и Форда для пузыря с разумной толщиной стенки \(\approx-6\cdot10^{62}v_s\) кг.</p>
+  <p><strong>Почему машины без оговорок нет.</strong> Теорема Хокинга (1992): если замкнутые кривые возникают в конечной области без сингулярностей (компактно порождённый горизонт Коши), то нарушается слабое энергетическое условие. Гипотеза защиты хронологии идёт дальше: вакуумные флуктуации расходятся на горизонте и разрушают машину. Эта гипотеза не доказана, для её проверки нужна квантовая гравитация.</p></article>
+
+  <article class="box" id="box13"><h3><span class="boxn">Блок 17</span> Как это считает код и где пределы модели</h3>
+  <p><strong>Частицы.</strong> Уравнение \(\dot r^2=R/r^4\) в лоб ломается на точках поворота: знак корня неопределён. Поэтому интегрируется его производная:</p>
+  \[ \ddot r=\tfrac12\frac{d}{dr}\frac{R}{r^4}, \]
+  <p>а исходное равенство остаётся контрольной величиной и показано в таблице частиц. Метод — РК4 с шагом \(h=\eta\,r/(|\dot r|+|L|/r+|eQ|/r+1/\sqrt r)\), \(\eta=0.01\ldots0.03\). \(E\) и \(L\) заданы точно и не интегрируются, поэтому не дрейфуют.</p>
+  <p><strong>Горизонт.</strong> \(\dot\varphi\) и \(\dot t\) расходятся при \(\Delta=0\). Код считает в ингоинг-координатах \(d\tilde\varphi=d\varphi+a\,dr/\Delta\), \(dv=dt+(r^2+a^2)dr/\Delta\) и избавляется от деления на ноль алгебраически:</p>
+  \[ \frac{P+r^2\dot r}{\Delta}=\frac{K}{P-r^2\dot r}\quad(\dot r\lt0),\qquad K=\mu^2r^2+(L-aE)^2. \]
+  <p>Частица проходит горизонт без особенностей. Счёт останавливается на внутреннем горизонте \(r_-\) при спине или заряде: дальше геометрия ненадёжна, горизонт Коши неустойчив. При \(a=Q=0\) счёт идёт до \(r=0.03M\).</p>
+  <p><strong>Лучи в Керре.</strong> Уравнения в времени Мино \(d\lambda=d\tau/\Sigma\) для \(r\) плохо обусловлены: \(R\sim r^4\), и относительная ошибка \(10^{-8}\) на \(r=2000M\) «отражает» луч на \(r\sim50M\). Это реально случилось при отладке. Замена \(u=1/r\) даёт многочлен:</p>
+  \[ u'^2=u^4R=1+2Au^2+A^2u^4-K\big(u^2-2u^3+Zu^4\big),\quad A=a^2-a\xi,\quad Z=a^2+Q^2. \]
+  <p>Угловая часть — \(\theta''=\tfrac12\,d\Theta/d\theta\). Камера — нулевой наблюдатель (ZAMO) на \(r_o\), а луч идёт от него назад.</p>
+  <p><strong>Чего здесь нет.</strong></p>
+  <ul>
+    <li>Частицы пробные: обратное действие на метрику только в счётчике раздела «Обстрел», и геометрия от него не меняется.</li>
+    <li>Частицы движутся в экваториальной плоскости. Лучи при спине трассируются полностью в 3D.</li>
+    <li>Заряженная частица: только сила Лоренца в поле дыры, без излучения. Реальное \(q/m\) у электрона в геометрических единицах \(\sim10^{21}\), реальные дыры быстро нейтрализуются, поэтому ползунок \(q/m\) учебный.</li>
+    <li>Диск геометрически тонкий и оптически толстый, цвет — абсолютно чёрное тело с температурой, нормированной для показа. Настоящая температура стоит в таблице оценок.</li>
+    <li>Космологические поправки к расстоянию не учитываются.</li>
+    <li>Вид из камер считается при \(a=Q=0\), только для падения с покоя на бесконечности и круговых орбит. Излучение Хокинга — только для невращающейся нейтральной дыры, без обратного действия.</li>
+  </ul></article>
+</section>
+
+<section id="proverki" class="sec">
+  <div class="sec-head"><p class="eyebrow">Проверки</p><h2>Сходится ли это с известными числами</h2>
+  <p class="sec-lead">Каждая строка считается в вашем браузере, тем же кодом, что и симуляторы. Численный результат сравнивается с независимым аналитическим решением или с опубликованным числом. Допуски у наблюдательных чисел — их ошибки измерения.</p></div>
+  <div class="btns"><span class="pill" id="chkPill">Считается…</span><button id="chkRun" class="btn">Пересчитать</button></div>
+  <div class="table-wrap"><table class="est small" id="chkTable"><thead><tr><th>Проверка</th><th class="num">Код</th><th class="num">Эталон</th><th class="num">Отклонение</th><th class="num">Допуск</th><th>Статус</th></tr></thead><tbody></tbody></table></div>
+  <footer class="foot">Источники эталонов: Misner, Thorne, Wheeler, «Gravitation» (1973); Darwin (1959); Bardeen, Press, Teukolsky (1972); Page, Thorne (1974); Luminet (1979); Berti et al. (2006); Gödel (1949); van Stockum (1937); Tipler (1974); Deser, Jackiw, 't Hooft (1984); Gott (1991); Carroll, Farhi, Guth (1992); Morris, Thorne, Yurtsever (1988); Everett (1996); Pfenning, Ford (1997); Hawking (1992); Page (1976); Starobinsky, Churilov (1973); Chandrasekhar, Detweiler (1977); Unruh (1976); Hawking (1975); Painlevé (1921), Gullstrand (1922); Hamilton, Lisle (2008); EHT Collaboration (2019, 2022); LIGO/Virgo GW150914 (2016); Bekenstein (1973, 1981); Ryu, Takayanagi (2006); Calabrese, Cardy (2004); Brown, Henneaux (1986); Pastawski et al. (2015); Hayden et al. (2016); Page (1993); Egan, Lineweaver (2010). Эталонные значения выписаны из этих работ без повторной сверки: перед цитированием проверьте их по первоисточникам.</footer>
+</section>
+</main>

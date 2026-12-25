@@ -1,0 +1,12 @@
+{
+  "name": "black-hole-lab",
+  "version": "1.0.0",
+  "description": "Интерактивная модель чёрной дыры в общей теории относительности",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "build": "node scripts/build.js",
+    "check": "node tests/run-checks.js",
+    "package": "npm run check && npm run build && node scripts/package.js"
+  }
+}
